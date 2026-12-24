@@ -190,7 +190,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const NATIVE = !!(self.webkit && webkit.messageHandlers && webkit.messageHandlers.sijil);
 const native = (cmd, a = {}) => webkit.messageHandlers.sijil.postMessage({ cmd, ...a });
 const WIN = /Windows/.test(navigator.userAgent), IOS = !NATIVE && /iPhone|iPad|iPod/.test(navigator.userAgent), PHONE = !NATIVE && (matchMedia('(pointer:coarse) and (max-width:820px)').matches || /iPhone|Android.+Mobile/.test(navigator.userAgent));
-const WEB = /^https?:$/.test(location.protocol), HOMEAPP = navigator.standalone === true || matchMedia('(display-mode:standalone)').matches, BUILD = '20261224.1447', NAME = NEUTRAL ? 'السجل' : 'سجل المواطنين';
+const WEB = /^https?:$/.test(location.protocol), HOMEAPP = navigator.standalone === true || matchMedia('(display-mode:standalone)').matches, BUILD = '20261224.1457', NAME = NEUTRAL ? 'السجل' : 'سجل المواطنين';
 class Raw { constructor(s) { this.s = s } toString() { return this.s } }
 const raw = s => new Raw(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -1585,8 +1585,8 @@ function driveLink(done) {
   let b = null, on = true, last = 0, busy = false; const d = dialog({ title: 'ربط Google Drive', sub: 'مرة واحدة على هذا الجهاز.', body: html`<div data-v></div>`, foot: html`<button class="btn" data-again hidden>${ic('sync')}<span></span></button><span class="grow"></span><button class="btn g" data-act="shut">إلغاء</button>`, onclose: () => { on = false; Vault.L.kset('dlink', undefined).catch(() => { }) } }), v = $('[data-v]', d), again = $('[data-again]', d);
   const wheel = html`<i class="wheel" aria-hidden="true"></i>`, say = (t, bad, more) => { const e = $('[data-say]', v); if (e) { e.className = 'say' + (bad ? ' bad' : ''); e.innerHTML = html`${bad ? ic('warn') : wheel}<span>${t}</span>`.s } again.hidden = !more; if (more) $('span', again).textContent = more };
   const draw = () => {
-    const url = GD.page + '?user_code=' + encodeURIComponent(b.code); v.innerHTML = html`<div class="tl"><div class="e"><b>افتح صفحة Google</b><div class="mut sm">إذا طلبت الصفحة رمزاً فاكتب هذا، وإذا عرضت رمزاً فتأكد أنه نفسه.</div><div data-code style="margin:14px 0">${codeHtml(b.code)}</div><div class="row wrap"><a class="btn p" data-open href="${url}" target="_blank" rel="noopener">${ic('out')}فتح صفحة Google</a><button class="btn" data-copy>${ic('copy')}نسخ الرمز</button></div></div><div class="e"><b>اختر حساب Google الذي يُحفظ فيه السجل ووافق</b><div class="mut sm">الإذن المطلوب واحد: الملفات التي ينشئها البرنامج نفسه. لا يرى بقية ملفاتك ولا بريدك.</div></div><div class="e"><b>ارجع إلى هنا</b><div class="say" data-say role="status"></div></div></div>`.s;
-    $('[data-open]', v).onclick = e => { if (NATIVE) { e.preventDefault(); openUrl(url) } }; $('[data-copy]', v).onclick = () => copy(b.code, 'الرمز'); say('بانتظار موافقتك');
+    v.innerHTML = html`<div class="tl"><div class="e"><b>أدخل الرمز في صفحة Google</b><div class="mut sm">يُنسخ الرمز وحده عند فتح الصفحة. الصقه فيها، أو اكتبه كما تراه هنا.</div><div data-code style="margin:14px 0">${codeHtml(b.code)}</div><div class="row wrap"><a class="btn p" data-open href="${GD.page}" target="_blank" rel="noopener">${ic('out')}فتح صفحة Google</a><button class="btn" data-copy>${ic('copy')}نسخ الرمز</button></div></div><div class="e"><b>اختر حساب Google الذي يُحفظ فيه السجل ووافق</b><div class="mut sm">الإذن المطلوب واحد: الملفات التي ينشئها البرنامج نفسه. لا يرى بقية ملفاتك ولا بريدك.</div></div><div class="e"><b>ارجع إلى هنا</b><div class="say" data-say role="status"></div></div></div>`.s;
+    $('[data-open]', v).onclick = e => { copy(b.code, 'الرمز'); if (NATIVE) { e.preventDefault(); openUrl(GD.page) } }; $('[data-copy]', v).onclick = () => copy(b.code, 'الرمز'); say('بانتظار موافقتك');
   };
   const start = async o => { b = null; last = Date.now(); again.hidden = true; if (!$('[data-say]', v)) v.innerHTML = html`<div class="say" data-say role="status"></div>`.s; say('جارٍ الاتصال بـ Google'); try { const n = o || await DriveRemote.begin(Key.pair); if (!on) return; b = n; await Vault.L.kset('dlink', b); draw(); if (b.conn) link() } catch (e) { say(e.message, true, 'إعادة المحاولة') } };
   const link = async () => {
@@ -1599,7 +1599,7 @@ function driveLink(done) {
 }
 Act.onDrive = () => driveLink(async r => {
   const v = await Vault.peek(r); if (v && v.id !== Vault.v.id) throw new Error('هذا الحساب يحتوي على سجل آخر مختلف. اختر حساباً غيره.'); const w = await r.who().catch(() => null), need = v ? 0 : [...(await Vault.L.tree()).values()].reduce((a, b) => a + b, 0);
-  if (w && w.free !== null && w.free < need * 1.05) throw new Error(`المساحة في هذا الحساب لا تكفي. حجم السجل ${bytes(need)}، والمتبقي ${bytes(w.free)}.`); await saveRemote(r); await Vault.loadRemotes(); UI.gd = w || undefined; Devs.mark(); render(false); Act.syncTap();
+  if (w && w.free !== null && w.free < need * 1.05) throw new Error(`المساحة في هذا الحساب لا تكفي. حجم السجل ${bytes(need)}، والمتبقي ${bytes(w.free)}.`); await saveRemote(r); await Vault.loadRemotes(); Vault.sync.state = 'busy'; onSync(); UI.gd = w || undefined; Devs.mark(); render(false); Act.syncTap();
 });
 
 const Devs = {
