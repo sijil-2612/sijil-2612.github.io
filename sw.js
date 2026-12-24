@@ -1,5 +1,5 @@
 /* keeps the page on the device: it opens without internet, and a new version waits until the person accepts it */
-const V = 'sijil-67d45c242988', SHELL = ['./', 'app.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'], READ = 'sijil-read-1';
+const V = 'sijil-1e83886c31e8', SHELL = ['./', 'app.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'], READ = 'sijil-read-1';
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' }))))));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(K => Promise.all(K.filter(k => k.startsWith('sijil-') && k !== V && k !== READ).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('message', e => { if (e.data === 'go') self.skipWaiting() });
