@@ -6,7 +6,7 @@
 <title>السجل</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-8esqe5oOuj/2JIgbfRhMKTI7sem06xTXfGtTNGnOjUY=' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; frame-src blob:; connect-src 'self' https://oauth2.googleapis.com https://www.googleapis.com https://*.googleusercontent.com data: blob:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-U2nOVIem+HhDgZvKTNRaE5qDJz1YZg1cK8T/1Z/ly0g=' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; frame-src blob:; connect-src 'self' https://oauth2.googleapis.com https://www.googleapis.com https://*.googleusercontent.com data: blob:; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="app.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="السجل"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f8f6f1">
 <style>@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:url(font-Bold.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:url(font-SemiBold.woff2) format("woff2")}
@@ -655,7 +655,7 @@ a.btn{text-decoration:none}
 .qr{background:#fff;padding:9px;border-radius:14px;border:1px solid var(--line);flex:none;image-rendering:pixelated}
 .bar1{height:7px;border-radius:5px;background:var(--soft2);overflow:hidden;margin:18px 0 6px}
 .bar1 i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .3s}
-.emb.nb{aspect-ratio:1}
+.emb.j-emn{aspect-ratio:1}
 
 
 #tabs{display:none}
@@ -1075,9 +1075,9 @@ bdi[dir=ltr]{white-space:nowrap}
   .ordr>.st{margin-inline-start:53px}
   .ordr>.btn{flex:1 1 0}
   .ordr>.ib{margin-inline-start:auto}
-  .opn .li,.urg .li{flex-wrap:wrap;gap:8px 12px}
-  .opn .li>.grow,.urg .li>.grow{flex:1 1 calc(100% - 60px)}
-  .opn .li>.st,.urg .li>.st{margin-inline-start:52px}
+  .opn .li,.urg .li,.j-trip .li{flex-wrap:wrap;gap:8px 12px}
+  .opn .li>.grow,.urg .li>.grow,.j-trip .li>.grow{flex:1 1 calc(100% - 60px)}
+  .opn .li>.st,.urg .li>.st,.j-trip .li>.st{margin-inline-start:52px}
   .stp{grid-template-columns:minmax(0,1fr);padding:9px 0}
   .stp .an{margin-inline-start:31px;width:auto;font-size:16px;height:40px}
   .dfm{grid-template-columns:84px minmax(0,1fr);gap:12px}
@@ -1729,8 +1729,10 @@ body:has(>#gate)>#toasts{inset:20px auto auto 50%;translate:-50% 0}
 #gate .pan>p{color:var(--ink2);margin-bottom:17px}
 #gate>.own{position:absolute;inset:auto 0 12px;top:auto;padding:0;color:#F3D6DE;z-index:1}
 #gate:has(.pan)>.own{position:fixed}
-.nobrand #gate{background:linear-gradient(#F3E6E9,#FCF9F7)}
-.nobrand[data-theme=dark] #gate{background:linear-gradient(#36202A,#161113)}
+.j-plain #gate{background:linear-gradient(#F3E6E9,#FCF9F7)}
+.j-plain[data-theme=dark] #gate{background:linear-gradient(#36202A,#161113)}
+.j-plain:not([data-theme=dark]) .j-low,.j-plain:not([data-theme=dark]) .j-low .lk,.j-plain:not([data-theme=dark]) #gate>.own{color:var(--m2)}
+.j-plain:not([data-theme=dark]) .j-low .lk:hover{background:rgba(111,15,45,.08)}
 
 
 @media (min-width:861px) and (min-height:501px),(min-width:861px) and (pointer:fine) {
@@ -2857,7 +2859,7 @@ const WIN = /Windows/.test(navigator.userAgent),
 
 const WEB = /^https?:$/.test(location.protocol),
   HOMEAPP = navigator.standalone === true || matchMedia('(display-mode:standalone)').matches,
-  BUILD = '20261231.0215',
+  BUILD = '20261231.0235',
   NAME = NEUTRAL ? 'السجل' : 'سجل المواطنين';
 
 class Raw { constructor(s) { this.s = s } toString() { return this.s } }
@@ -12325,7 +12327,7 @@ const I = {
 
 const ic = (n, c = '') => raw(`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n] || ''}"/></svg>`);
 const emb = {
-  toString: () => `<span class="emb ${ID.ar ? '' : 'nb'}" role="img" aria-label="${esc(ID.by || NAME)}"></span>`
+  toString: () => `<span class="emb ${ID.ar ? '' : 'j-emn'}" role="img" aria-label="${esc(ID.by || NAME)}"></span>`
 };
 Object.setPrototypeOf(emb, Raw.prototype);
 Object.defineProperty(emb, 's', { get() { return this.toString() } });
@@ -31577,7 +31579,9 @@ async function boot(db) {
   Fresh.start();
 }
 
-document.documentElement.classList.toggle('nobrand', NEUTRAL); document.title = NAME;
+document.documentElement.classList.toggle('nobrand', NEUTRAL);
+document.documentElement.classList.toggle('j-plain', NEUTRAL);
+document.title = NAME;
 
 if (WEB && self.top !== self) document.documentElement.replaceChildren();
 else if (!self.NOBOOT) {
