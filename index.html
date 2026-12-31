@@ -6,7 +6,7 @@
 <title>السجل</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-rJC741kTqqrtkkeHeNqdBqDcrtzQiinnTp3GJt3vh/M=' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; frame-src blob:; connect-src 'self' https://oauth2.googleapis.com https://www.googleapis.com https://*.googleusercontent.com data: blob:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-BvRi+gNszZhbRPgDd7qYya3V4Rg9gSBR7YhptvSRU38=' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; frame-src blob:; connect-src 'self' https://oauth2.googleapis.com https://www.googleapis.com https://*.googleusercontent.com data: blob:; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="app.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="السجل"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f8f6f1">
 <style>@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:url(font-Bold.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:url(font-SemiBold.woff2) format("woff2")}
@@ -3050,7 +3050,7 @@ const WIN = /Windows/.test(navigator.userAgent),
 
 const WEB = /^https?:$/.test(location.protocol),
   HOMEAPP = navigator.standalone === true || matchMedia('(display-mode:standalone)').matches,
-  BUILD = '20270101.0054',
+  BUILD = '20270101.0134',
   NAME = NEUTRAL ? 'السجل' : 'سجل المواطنين';
 
 class Raw { constructor(s) { this.s = s } toString() { return this.s } }
@@ -15172,6 +15172,15 @@ const rateDue = () => {
   return out
 };
 
+const rateOld = book => {
+  const b = bookOf(today()), from = bookOf(isoOf(new Date(firstOp()))), out = [];
+  for (const i of [-2, -3]) {
+    const k = shift(b, i), L = k === book ? [] : ratePeople(k), n = L.filter(r => !r.sent).length;
+    if (n && (n < L.length || k >= from)) out.push({ book: k, n })
+  }
+  return out
+};
+
 const noPass = () => cached('nop', () => live('person').filter(p => !gone1(p) && !passportOf(p.id)));
 
 const seenAt = c =>
@@ -16162,7 +16171,11 @@ Pages.ratings = book => {
     act: html`<div class="j-mo"><button class="ib" data-go="ratings/${shift(book, -1)}" aria-label="الشهر السابق">${ic('prev')}</button><h2>${bookName(book)}</h2><button class="ib" data-go="ratings/${shift(book, 1)}" ${
       book >= cur ? raw('disabled style="opacity:.3"') : ''
     } aria-label="الشهر التالي">${ic('next')}</button></div>`,
-    html: html`
+    html: html`${
+      rateOld(book).map(d => html`<section class="card" data-k="ro${d.book}" style="margin-bottom:12px"><div class="li" style="cursor:default">${px('ratings', 'j-li')}<div class="grow"><div class="b">تقييمات ${bookName(d.book)}</div><div class="mut sm">${
+        withN(d.n, 'رسالة', 'لم تُرسل بعد', 'لم تُرسلا بعد')
+      }</div></div><button class="btn s" data-go="ratings/${d.book}">عرض</button></div></section>`)
+    }
   <div class="two rt"><section class="card"><div class="hd rhd" style="padding-block:18px">${
       ring(L.length ? sent.length / L.length : 0, num(sent.length), `من ${num(L.length)}`, 88)
     }<div class="grow" style="padding-inline-start:8px"><h2>${
@@ -19713,7 +19726,9 @@ const userCard = u => {
   }</span></div><button class="btn s" data-act="userLog" data-id="${u.id}">${ic('history')}أعماله</button>${
     u.off
       ? html`<button class="btn s p" data-act="userOn" data-id="${u.id}">إعادة التفعيل</button>`
-      : html`<button class="btn s ${D.some(x => !x.off) ? '' : 'p'}" data-act="pair" data-id="${u.id}">${ic('link')}ربط جهاز</button>`
+      : NATIVE || !gdrive()
+      ? html`<button class="btn s ${D.some(x => !x.off) ? '' : 'p'}" data-act="pair" data-id="${u.id}">${ic('link')}ربط جهاز</button>`
+      : ''
   }</div></section>`;
 };
 
@@ -19733,6 +19748,10 @@ const usersView = U => {
       ? html`<div class="note b1" style="margin-bottom:14px">${ic('warn')}<div>لم تصل آخر التغييرات إلى المستخدمين: ${Team.err}</div></div>`
       : ''
   }${depCard()}${
+    U.length && gdrive() && !NATIVE
+      ? html`<p class="mut sm" data-k="pm" style="margin:0 4px 12px">يُربط جهاز المستخدم من برنامج الماك.</p>`
+      : ''
+  }${
     U.length
       ? html`<div class="ug">${on.map(userCard)}</div>${
           off.length
@@ -21309,10 +21328,12 @@ const caseLine = c => {
         html`<div class="w">${dmy(isoOf(new Date(f._c / 1000)))} ${clock(f._c / 1000)}</div><button class="chip t" data-act="view" data-id="${f.id}" data-g="${g}">${ic('clip')}<span class="cut">${docKind(f) || f.name}</span></button>`
       ]);
   const H = historyOf(c.id).filter(o => 'status' in o.f && !o.first && o.m !== 'import').sort((a, b) => a.t - b.t),
-    off = new Set;
+    off = new Set,
+    again = notesOf(c.id).filter(n => /^أُعيد فتح المعاملة/.test(n.text || '')).map(n => n._c),
+    meant = o => again.some(t => Math.abs(t - o.t) < 2e6);
   H.forEach((o, i) => {
     const z = H[i - 1];
-    if (z && !off.has(z.t) && o.t - z.t < 18e7 && (o.b || '') === (z.b || '') &&
+    if (z && !off.has(z.t) && !meant(o) && !meant(z) && o.t - z.t < 18e7 && (o.b || '') === (z.b || '') &&
         (o.f.status || '') === (z.was.status || '')) { off.add(o.t); off.add(z.t) }
   });
   for (const o of historyOf(c.id))
@@ -25216,6 +25237,8 @@ const storeOf = (L, T = Infinity) => {
   return db
 };
 
+const openedTx = (f, n) => f ? ` وفُتحت للتجربة ${count(f, 'وثيقة')}${n > f ? ` من أصل ${num(n)}` : ''}.` : '';
+
 const firstOp = () => cached('firstop', () =>
   OPS.reduce((a, o) => UT.includes(o.e) && o.t < a ? o.t : a, Infinity) / 1000);
 
@@ -25284,7 +25307,7 @@ const backView = () => {
     setRow(
       'هل النسخة الثانية سليمة؟',
       T
-        ? `آخر تجربة ${ago(T.at)}: قُرئت ${count(T.p, 'مواطن')} و${count(T.c, 'معاملة')}${T.f ? ` و${count(T.f, 'وثيقة')}` : ''}، وكلها مطابقة.`
+        ? `آخر تجربة ${ago(T.at)}: قُرئت ${count(T.p, 'مواطن')} و${count(T.c, 'معاملة')}، وكلها مطابقة.${openedTx(T.f, T.n)}`
         : 'يقرأ البرنامج النسخة الموجودة في المكان الثاني ويقارنها بما هنا، ولا يغيّر شيئاً. يذكّرك بها مرة كل شهر.',
       html`<button class="btn s" data-act="tryBack">${ic('shield')}تجربة الآن</button>`
     )
@@ -25423,11 +25446,11 @@ async function tryBack() {
       say('فتح وثائق من النسخة', .7 + .3 * (some.indexOf(f) + 1) / some.length)
     }
     const miss = F.length - there.length, good = !diff && !bad && docs === some.length;
-    if (good) setConf('tried', { at: Date.now(), p: folk, c: cases, f: docs });
+    if (good) setConf('tried', { at: Date.now(), p: folk, c: cases, f: docs, n: F.length });
     const last5 = !NEUTRAL || !Team.user;
     end(html`${voyage(1)}<div class="note ${good ? 'g1' : 'b1'}" style="margin-top:10px">${ic(good ? 'check' : 'warn')}<div>${
       good
-        ? html`<b>النسخة سليمة، ويمكن استعادة السجل منها.</b> قُرئت ${count(folk, 'مواطن')} و${count(cases, 'معاملة')}${docs ? ` و${count(docs, 'وثيقة')}` : ''}، وكلها مطابقة لما هنا.`
+        ? html`<b>النسخة سليمة، ويمكن استعادة السجل منها.</b> قُرئت ${count(folk, 'مواطن')} و${count(cases, 'معاملة')}، وكلها مطابقة لما هنا.${openedTx(docs, F.length)}`
         : html`<b>النسخة غير مكتملة.</b> ${bad ? `تعذّرت قراءة ${countIn(bad, 'ملف')}. ` : ''}${
             diff ? `${withN(diff, 'سجل', 'لا يطابق', 'لا يطابقان', 'لا تطابق')} ما هنا. ` : ''
           }${docs < some.length ? 'بعض الوثائق لم تُفتح. ' : ''}زامن ثم أعد التجربة، وأبلغ صاحب البرنامج إذا تكرر ذلك.`
