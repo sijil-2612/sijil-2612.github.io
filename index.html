@@ -6,7 +6,7 @@
 <title>السجل</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-U2nOVIem+HhDgZvKTNRaE5qDJz1YZg1cK8T/1Z/ly0g=' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; frame-src blob:; connect-src 'self' https://oauth2.googleapis.com https://www.googleapis.com https://*.googleusercontent.com data: blob:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-Z3m86VL8sddk9DhtlpSJD84HfrBJJQUKLTgQl7waUZU=' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; frame-src blob:; connect-src 'self' https://oauth2.googleapis.com https://www.googleapis.com https://*.googleusercontent.com data: blob:; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="app.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="السجل"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f8f6f1">
 <style>@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:url(font-Bold.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:url(font-SemiBold.woff2) format("woff2")}
@@ -318,7 +318,7 @@ dd{font-weight:600;min-width:0;overflow-wrap:anywhere}
 .f .box .i.v{margin-inline-start:auto;color:var(--ink3);width:16px;height:16px}
 .f input:hover,.f textarea:hover,.f .box:hover{border-color:var(--ink3)}
 .f input:focus,.f textarea:focus,.f .box:focus-visible,.f .box.on{border-color:var(--acc);box-shadow:0 0 0 4px var(--soft-acc);outline:0}
-.f input[dir=ltr]{text-align:right}
+.f input[dir=ltr],.cmd .qi input[dir=ltr],.inp input[data-live][dir=ltr]{text-align:right}
 .f.err input,.f.err .box,.f.err textarea{border-color:var(--bad);box-shadow:0 0 0 4px var(--bad-s)}
 .f .hint{font-size:13px;color:var(--ink2);line-height:1.5}
 .f .er{font-size:13px;color:var(--bad);font-weight:500}
@@ -400,7 +400,7 @@ dialog.out::backdrop{opacity:0;transition:opacity .18s}
 .cl .dg .t{box-shadow:inset 0 0 0 1.5px var(--line-acc);font-weight:700}
 .cl .dg .s{background:var(--fill)!important;color:#fff!important;font-weight:700}
 dialog #toasts{inset:16px auto auto 50%;translate:-50% 0}
-dialog.vw #toasts{inset:auto auto 22px 50%}
+dialog:is(.vw,.cmd) #toasts{inset:auto auto 22px 50%}
 #toasts {
   position:fixed; inset:auto auto 22px 22px; margin:0; border:0; background:none; padding:0; display:flex; flex-direction:column; gap:9px;
   overflow:visible; color:inherit
@@ -429,7 +429,7 @@ dialog.vw #toasts{inset:auto auto 22px 50%}
 
 .dlg.cmd{margin-top:11vh;width:min(690px,calc(100vw - 32px))}
 .cmd .qi{display:flex;align-items:center;gap:13px;padding:0 20px;height:62px;border-bottom:1px solid var(--line)}
-.cmd .qi input{flex:1;border:0;outline:0;background:none;font-size:17px;height:100%}
+.cmd .qi input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:17px;height:100%}
 .cmd .qi .i{color:var(--acc);width:23px;height:23px}
 .cmd .rs{overflow:auto;padding:8px;max-height:min(520px,58vh)}
 .cmd .gp{font-size:13px;font-weight:700;color:var(--ink2);padding:10px 12px 5px}
@@ -2530,6 +2530,16 @@ dl{font-size:14.4px;gap:6px 14px}
 
 .j-rq{border-top:1px solid var(--line);min-height:68px}
 .j-rq .i{color:var(--ink3,var(--dim));flex:none}
+.j-rc{display:flex;align-items:center;gap:16px;padding:15px 22px;margin-bottom:18px}
+.j-rc>.j-p{--p:56px;margin:-4px}
+.j-rc b{display:block;font-size:16.5px;line-height:1.55}
+.j-rc .btn{flex:none}
+.j-rc.on{padding-block:9px}
+.j-rc.on>.j-p{--p:40px}
+.j-rc.on b{font-size:15px}
+.j-rl .btn{pointer-events:none}
+.j-trip .li.j-rl{flex-wrap:nowrap}
+.j-trip .li.j-rl>.grow{flex:1 1 0}
 .j-rk{display:flex;flex-wrap:wrap;gap:14px 34px}
 .j-rk .f>label{display:block;margin-bottom:8px}
 .j-rk .seg button{height:42px;padding:0 17px;border:1px solid var(--line2);box-shadow:none}
@@ -2548,6 +2558,11 @@ dl{font-size:14.4px;gap:6px 14px}
   .j-rk .f{flex:1 1 100%}
   .j-rk .seg{display:grid;grid-template-columns:1fr 1fr}
   .j-rk .seg button{height:46px;justify-content:center}
+  .j-rc{flex-wrap:wrap;gap:12px 14px;padding:14px 16px;margin-bottom:14px}
+  .j-rc>.grow{flex:1 1 calc(100% - 84px)}
+  .j-rc>.btn{flex:1 1 100%;height:46px;justify-content:center}
+  .j-rc.on{padding-block:12px}
+  .j-rc.on>.grow{flex:1 1 calc(100% - 68px)}
 }
 @media (max-width:560px) {
   .dlg .j-no{display:none}
@@ -2859,7 +2874,7 @@ const WIN = /Windows/.test(navigator.userAgent),
 
 const WEB = /^https?:$/.test(location.protocol),
   HOMEAPP = navigator.standalone === true || matchMedia('(display-mode:standalone)').matches,
-  BUILD = '20261231.0235',
+  BUILD = '20261231.0645',
   NAME = NEUTRAL ? 'السجل' : 'سجل المواطنين';
 
 class Raw { constructor(s) { this.s = s } toString() { return this.s } }
@@ -2906,29 +2921,42 @@ const MONTHS = [
 ];
 const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
-const FM = { 'ٱ': 'ا', 'ى': 'ي', 'ة': 'ه', 'ؤ': 'و', 'ئ': 'ي', 'ı': 'i', 'ی': 'ي', 'ک': 'ك', 'ـ': '', 'ه‍': 'ه' };
+const FM = {
+  'ٱ': 'ا', 'ى': 'ي', 'ة': 'ه', 'ؤ': 'و', 'ئ': 'ي', 'ı': 'i', 'ی': 'ي', 'ک': 'ك', 'ـ': '', '\u066b': '.', '\u066c': ','
+};
 
-const foldRaw = s => String(s ?? '').normalize('NFKD').toLowerCase().replace(
-  /[\u0300-\u036f\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u200e\u200f\u200c\u200d]/g,
+const HID =
+    /[\u00ad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180b-\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufe00-\ufe0f\ufeff]/g,
+  HIDT = /[\u00ad\u061c\u180e\u200b\u200e\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g;
+
+const foldRaw = s => String(s ?? '').normalize('NFKD').toLowerCase().replace(HID, '').replace(
+  /[\u0300-\u036f\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed]/g,
   ''
-).replace(/[ٱىةؤئıیکـ]/g, c => FM[c]).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(
+).replace(/[ٱىةؤئıیکـ\u066b\u066c\u2010-\u2015\u2043\u2212]/g, c => FM[c] ?? '-').replace(
+  /[٠-٩]/g,
+  d => d.charCodeAt(0) - 1632
+).replace(
   /[۰-۹]/g,
   d => d.charCodeAt(0) - 1776
 );
 
 const fold = s => foldRaw(s).replace(/\s+/g, ' ').trim();
-const clean = s => String(s ?? '').normalize('NFC').replace(/ـ/g, '').replace(/\s+/g, ' ').trim();
+const clean = s => String(s ?? '').normalize('NFC').replace(HIDT, '').replace(/ـ/g, '').replace(/\s+/g, ' ').trim();
 
-const latin = s => String(s ?? '').replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(
+const latin = s => String(s ?? '').replace(HID, '').replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(
   /[۰-۹]/g,
   d => d.charCodeAt(0) - 1776
-);
+).replace(/[\uff0b\uff10-\uff19]/g, d => String.fromCharCode(d.charCodeAt(0) - 65248));
+
+const spaced = x => new RegExp([...x].join('[ ()\\-.]*'), 'g'),
+  isNum = x => /^\d{4,}$/.test(x),
+  at1 = (f, x) => { const i = f.indexOf(x); return i >= 0 || !isNum(x) ? i : f.search(spaced(x)) };
 
 function mark(text, words) {
   text = String(text ?? '');
   if (!words || !words.length || !text) return lt(text);
   const F = foldRaw(text);
-  if (!words.some(w => w && F.includes(w))) return lt(text);
+  if (!words.some(w => w && at1(F, w) >= 0)) return lt(text);
   text = iso(text);
   let f = '', map = [];
   for (let i = 0; i < text.length; i++) { const c = foldRaw(text[i]); for (const x of c) { f += x; map.push(i) } }
@@ -2936,6 +2964,11 @@ function mark(text, words) {
   const on = new Uint8Array(text.length);
   for (const w of words) {
     if (!w) continue;
+    if (isNum(w)) {
+      for (const m of f.matchAll(spaced(w)))
+        for (let k = map[m.index]; k <= map[m.index + m[0].length - 1]; k++) on[k] = 1;
+      continue
+    }
     let i = -1;
     while ((i = f.indexOf(w, i + 1)) >= 0)
       for (let k = map[i]; k < Math.max(map[i + w.length], map[i] + 1); k++) on[k] = 1
@@ -2954,7 +2987,7 @@ function snip(text, words, n = 150) {
   text = String(text ?? '').replace(/\s+/g, ' ');
   if (text.length <= n) return mark(text, words);
   const F = words && words.length ? foldRaw(text) : '',
-    at = Math.min(...(words || []).map(w => F.indexOf(w)).filter(i => i >= 0), 1e9);
+    at = Math.min(...(words || []).map(w => at1(F, w)).filter(i => i >= 0), 1e9);
   let a = at < 1e9 && at > 40 ? Math.max(0, at - 24) : 0;
   if (a) a = Math.max(0, text.lastIndexOf(' ', a));
   return mark((a ? '… ' : '') + text.slice(a, a + n).trim(), words);
@@ -3575,12 +3608,67 @@ const allTel = p => [p.phone, p.phtr].filter(Boolean).join('، '),
           a.findIndex(y => y.n === x.n) === i)
   };
 
+const telsOf = p => {
+  const S = new Set, L = [];
+  for (const [t, A] of [
+      ['', personPhones(p)],
+      ['مذكور في معاملة', caseNos(p)],
+      ['جهة الطوارئ', phones([p.emqTel, p.emtTel].filter(Boolean).join('، '))],
+      ['ولي الأمر', phones(p.gTel || '')]
+    ])
+    for (const x of A) if (!S.has(x.n)) { S.add(x.n); L.push([x, t]) }
+  return L
+};
+
+const natl = d =>
+  (/^974\d{8}$/.test(d) ? d.slice(3) : /^90\d{10}$/.test(d) ? d.slice(2) : d).replace(/^0+(?=\d{4})/, '');
+
+const telHit = (p, w) => {
+  const D = (w || []).filter(isNum), A = D.length ? telsOf(p) : [];
+  const x = A.find(([x]) => D.some(d => x.n.includes(d) || (d.length > 6 && d.includes(natl(x.n))))) ||
+    A.find(([x]) => D.some(d => off1(d, natl(x.n))));
+  return x ? [...x, true] : [personPhones(p)[0], '', false]
+};
+
+const glue = s => {
+  const t = fold(s),
+    u = t.replace(/ +الله(?!\p{L})/gu, 'الله').replace(
+      /(?<!\p{L})(عبد|ابو|ابا|ابي|بو|ام|ال|abdul|abdal|abdel|abdu|abd|abu|al|el|bu|umm|um)[ \-'’]+(?=\p{L})/gu,
+      '$1'
+    );
+  return u === t ? '' : u
+};
+
+const hayOf = L => {
+  const t = foldRaw(
+    L.filter(Boolean).map(x => typeof x === 'string' ? x.replace(/\s*\n\s*/g, ' ') : x).join(' \n ')
+  ).replace(/[^\S\n]+/g, ' ');
+  let j = '';
+  for (const y of t.split('\n')) {
+    if (!/\d/.test(y)) continue;
+    const x = y.trim();
+    if (x.length < 41) {
+      const s = x.replace(/[^\p{L}\d]+/gu, '');
+      if (s !== x && s.length > 3) j += s + ' '
+    } else
+      for (const m of x.match(/\d[\d ()\-.,]{3,}\d/g) || []) {
+        const d = m.replace(/\D/g, '');
+        if (d !== m && d.length > 4) j += d + ' '
+      }
+  }
+  return ' ' + t + ' \n ' + j
+};
+
+const caseNos = p => phones(uniq(casesOf(p.id).map(c => c.phone).filter(Boolean)).join('، '));
+
 const hay = {
   person: () => cached('hayp', () => new Map(live('person').map(p => [
     p.id,
-    fold([
+    hayOf([
       p.name,
       p.name_en,
+      glue(p.name),
+      glue(p.name_en),
       p.pid,
       ...(p.alt || []),
       p.ppno,
@@ -3599,25 +3687,27 @@ const hay = {
       p.emqName,
       p.emtName,
       ...extraOf('person', p),
-      ...[...personPhones(p), ...phones([p.emqTel, p.emtTel, p.gTel].filter(Boolean).join('، '))].map(
-        x => x.n + ' ' + x.show
-      )
-    ].filter(Boolean).join(' '))
+      ...telsOf(p).flatMap(([x]) => [x.n, x.show])
+    ])
   ]))),
   case: () => cached('hayc', () => new Map(live('case').map(c => {
     const p = personOf(c.person) || {};
     return [
       c.id,
-      fold([
+      hayOf([
         p.name,
         p.name_en,
+        glue(p.name),
+        glue(p.name_en),
         p.pid,
         ...(p.alt || []),
         p.ppno,
         c.num,
         refOf(c),
         ...(oldRefs().get(c.id) || []),
-        ...[...phones([c.phone, c.orgTel].filter(Boolean).join('، ')), ...(p.id ? personPhones(p) : [])].map(x => x.n),
+        ...[...phones([c.phone, c.orgTel].filter(Boolean).join('، ')), ...(p.id ? personPhones(p) : [])].flatMap(
+          x => [x.n, x.show]
+        ),
         c.next,
         c.org,
         c.orgMan,
@@ -3641,16 +3731,18 @@ const hay = {
         ...(c.mgr || []),
         ...notesOf(c.id).map(n => n.text),
         ...Object.values(c.extra || {})
-      ].filter(Boolean).join(' '))
+      ])
     ]
   }))),
   home: () => cached('hayh', () => new Map(live('home').map(h => {
     const p = personOf(h.person) || {};
     return [
       h.id,
-      fold([
+      hayOf([
         p.name,
         p.name_en,
+        glue(p.name),
+        glue(p.name_en),
         p.pid,
         h.kind,
         h.province,
@@ -3663,8 +3755,8 @@ const hay = {
         h.deedno,
         h.note,
         areaAr(areasOf(h.province, h.district, h.area)),
-        ...(p.id ? personPhones(p) : []).map(x => x.n)
-      ].filter(Boolean).join(' '))
+        ...(p.id ? personPhones(p) : []).flatMap(x => [x.n, x.show])
+      ])
     ]
   })))
 };
@@ -3689,34 +3781,101 @@ const docName = f => [docTitle(f), (personOf(f.person) || {}).name, dmy(docDate(
 
 hay.file = () => cached('hayf', () => new Map(live('file').filter(f => f.kind !== 'face').map(f => {
   const p = personOf(f.person) || {};
-  return [f.id, fold([docName(f), f.name, p.name_en, p.pid, f.text].filter(Boolean).join(' '))]
+  return [f.id, hayOf([docName(f), f.name, p.name_en, glue(p.name), glue(p.name_en), p.pid, f.no, f.text])]
 })));
 
+const digs = s => s.replace(/\D/g, ''),
+  dated = x => {
+    if (/^\d{4}-\d\d(-\d+)*$/.test(x)) return true;
+    const m = /^(\d{1,2})[.\-](\d{1,2})[.\-]\d{2,4}$/.exec(x);
+    return !!m && +m[1] < 32 && +m[2] < 13
+  };
+
 const telWord = s => {
-  const plus = /^(\+|00)/.test(s);
-  let d = s.replace(/\D/g, '');
-  if (/^00/.test(s)) d = d.slice(2);
-  if (/^974\d/.test(d) && (plus || d.length === 11)) d = d.slice(3);
-  else if (/^90\d/.test(d) && (plus || d.length === 12)) d = d.slice(2);
-  return d.replace(/^0+(?=\d{5})/, '')
+  const plus = /^[\s(]*(\+|00)/.test(s);
+  let d = digs(s);
+  if (/^00/.test(d)) d = d.slice(2);
+  if (plus && d.length < 4 && !/^90\d/.test(d)) return d && '+' + d;
+  if (/^974\d/.test(d) && (plus || d.length === 11 || /^9740\d{8}$/.test(d))) d = d.slice(3);
+  else if (/^90\d/.test(d) && (plus || d.length === 12 || /^900\d{10}$/.test(d))) d = d.slice(2);
+  return d.replace(/^0+(?=\d{4})/, '')
 };
 
-const telQ = q => fold(q).replace(/(?:\+|00)?\(?\d[\d ()\-.]{4,}\d/g, m =>
-  /^\d{4}-\d\d(-\d+)*$/.test(m) || /^\d{1,2}[.\-]\d{1,2}[.\-]\d{2,4}$/.test(m)
-    ? m
-    : (n =>
-        n < 7 && !/^(\+|00)/.test(m)
-          ? m
-          : n > 15 && m.includes(' ')
-          ? m.split(' ').map(x => x.replace(/\D/g, '').length > 6 ? telWord(x) : x).join(' ')
-          : telWord(m))(m.replace(/\D/g, '').length));
+const numWord = m => {
+  const T = m.trim().split(/\s+/), n = digs(m).length;
+  if (T.length > 1 && (T.some(dated) || T.every(x => digs(x).length > 6))) return T.map(numWord).join(' ');
+  if (T.length < 2 && dated(m.trim())) return m;
+  if (n > 15 && T.length > 1) return T.map(x => digs(x).length > 6 ? telWord(x) : x).join(' ');
+  return n < 7 && !/^[\s(]*(\+|00)/.test(m) ? m : telWord(m)
+};
+
+const WALINK =
+    /(?:https?:\/\/)?(?:www\.)?(?:wa\.me\/|(?:api|web)\.whatsapp\.com\/send\/?\?(?:\S*?&)?phone=|whatsapp:\/\/send\/?\?(?:\S*?&)?phone=)(?:\+|%2b)?(\d+)\S*/g,
+  LABEN =
+    /(?<!\p{L})(?:tel|telefon|phone|mobile|mob|gsm|cep|whatsapp|wa|callto|sms|no|nr)[\s:.=]*\/{0,2}(?=[+(]?\d{5})/gu,
+  LABAR = /([\u0620-\u06ff])[:.=]*(?=[+(]?\d{5})/g,
+  NUMIN = /(?<![\p{L}\d\/])(?:\(?\s*\+\s*)?\(?\s*\d[\d ()\-.]*\d(?![\p{L}\d\/])/gu;
+
+const telQ = q => {
+  const t = fold(q).replace(WALINK, ' +$1 ').replace(LABEN, ' ').replace(LABAR, '$1 '),
+    u = t.replace(/(?<=\p{L})\s*\/\s*(?=\p{L})|[،,;؛|]+/gu, ' ').replace(/(?<=\d)\s*\/\s*(?=\d)/g, '/');
+  return fold(u.replace(/(?<=\p{L})[\-'’](?=\p{L})/gu, ' ').replace(NUMIN, m => ` ${numWord(m)} `))
+};
 
 const memo1 = (f, max = 3000) => {
   const M = new Map;
   return k => { if (!M.has(k)) { if (M.size > max) M.clear(); M.set(k, f(k)) } return M.get(k) }
 };
 
-const words = q => telQ(q).split(' ').filter(Boolean), hits = (h, w) => w.every(x => h.includes(x));
+const bare = x => x.replace(/^[^\p{L}\d+]+|[^\p{L}\d]+$/gu, ''),
+  words = q => telQ(q).split(' ').map(bare).filter(x => x && x !== '+'),
+  hits = (h, w) => w.every(x => h.includes(x));
+
+const SONW = new Set(['بن', 'ابن', 'بنت', 'bin', 'ibn', 'bint', 'ben', 'binti']),
+  LABW =
+    /^و?(?:ال)?(?:رقم|هاتف|تلفون|تليفون|جوال|موبايل|نقال|محمول|واتس|واتساب|شخصي|جواز|هويه|كيملك|اقامه|معامله|ملف)(?:ه|ها|هم)?$|^(?:tel|telefon|phone|mobile|mob|gsm|cep|whatsapp|no|nr|qid|id|kimlik|passport|pasaport|dosya)$/,
+  PLOT = /^(?:ال)?(?:بلوك|قطعه|البارسيل|ada|parsel|pafta)$/;
+
+const ease = w => {
+  const n4 = w.some(x => /\d{4}/.test(x)),
+    n1 = w.some(x => /^\d/.test(x)),
+    v = w.filter(x => !(n4 && LABW.test(x)) && !(n1 && PLOT.test(x)) && !SONW.has(x));
+  return (v.length ? v : w).map(x => {
+    const s = x.replace(/[^\p{L}\d]+/gu, ''), A = [x], d = /^\d{1,4}[.\-\/]\d{1,2}[.\-\/]\d{1,4}$/.test(x) && toIso(x);
+    if (s && s !== x) A.push(s);
+    if (/^0+\d/.test(s)) A.push(s.replace(/^0+/, ''));
+    if (x.includes('ء')) A.push(x.replace(/ء/g, ''));
+    if (/^ال\p{L}{3,}$/u.test(x)) A.push(` ${x.slice(2)} `);
+    if (d) A.push(dmy(d));
+    return A
+  })
+};
+
+const sift = (q, L, of, strict) => {
+  const w = words(q);
+  if (!w.length) return L;
+  const T = f => L.filter(x => f(of(x) || ''));
+  let R = T(h => hits(h, w));
+  if (R.length || strict) return R;
+  const E = ease(w);
+  R = T(h => E.every(A => A.some(y => h.includes(y))));
+  if (R.length || !/\d/.test(w.join(''))) return R;
+  const t = fold(q), r0 = t.split(' ').map(bare).filter(Boolean);
+  if (r0.filter(x => /^\+?\d+$/.test(x)).length < 2) {
+    R = T(h => hits(h, r0));
+    if (R.length) return R
+  }
+  const D = (t.match(/\d[\d ()\-.\/+]{5,}\d/g) || []).flatMap(x => [digs(x), digs(x.split(' ').reverse().join(''))]).filter(
+    d =>
+      d.length > 6
+  );
+  return D.length
+    ? T(h => (h.match(/\d{7,}/g) || []).some(r => {
+        const x = natl(r);
+        return x.length > 6 && D.some(d => d.includes(x))
+      }))
+    : []
+};
 
 const ARL = {
   b: 'بپ', p: 'بپ', c: 'جچ', j: 'جژ', s: 'سصث', z: 'زظذ', t: 'تط', d: 'دضط', k: 'كقگ', q: 'كقگ', g: 'غكقجگ', f: 'فڤ',
@@ -3830,7 +3989,9 @@ const homeArea = () => cached('homearea', () => new Map(live('home').map(h => {
 
 const homesBy = (q, loose) => {
     const F = finder(q, loose), H = hay.home(), K = homeArea();
-    return F.w.length ? live('home').filter(h => F.hit(H.get(h.id), K.get(h.id)[1])) : []
+    if (!F.w.length) return [];
+    const R = live('home').filter(h => F.hit(H.get(h.id), K.get(h.id)[1]));
+    return R.length || !/\d/.test(F.w.join('')) ? R : sift(q, live('home'), h => H.get(h.id))
   },
   homesIn = q => {
     const F = finder(q), K = homeArea();
@@ -4118,15 +4279,7 @@ const offices = c => (c.lawyer || []).filter(x => lawIx(x) === undefined && !/^n
   };
 
 const minor = p => { const a = ageOf(p.dob); return a != null && a >= 0 && a < 18 },
-  lacks = p => [
-    !personPhones(p).length && 'الهاتف',
-    !passportOf(p.id) && 'صورة الجواز',
-    passportOf(p.id) && !p.ppexp && 'تاريخ انتهاء الجواز',
-    !p.pid && 'الرقم الشخصي',
-    !(p.emqTel || p.emtTel) && 'جهة الطوارئ',
-    minor(p) && !p.gName && !famOf(p.id).some(x => ['أب', 'أم', 'ولي الأمر'].includes(x.r)) && 'ولي الأمر'
-  ].filter(Boolean),
-  lacking = p => lacks(p).filter(x => x !== 'جهة الطوارئ');
+  lacks = p => [!passportOf(p.id) && 'صورة الجواز', !personPhones(p).length && 'رقم الهاتف'].filter(Boolean);
 
 const RELBACK = {
   'زوج': ['زوجة', 'زوجة'],
@@ -12746,7 +12899,8 @@ function chooser(anchor, { list, value, multi, free, done, st }) {
   let changed = false;
   const show = () => {
     const t = fold(q ? q.value : ''),
-      L = list.filter(x => fold(x).includes(t)),
+      T = t.split(' '),
+      L = list.filter(x => { const y = fold(x); return T.every(z => y.includes(z)) }),
       nu = free && q && q.value.trim() && !list.some(x => fold(x) === t);
     ls.innerHTML = html`${
       !multi && v && !t ? html`<button class="mi" data-v="">${ic('x')}<span class="mut">بلا اختيار</span></button>` : ''
@@ -13010,6 +13164,8 @@ function values(root) {
       ? i.checked
       : i.dataset.date !== undefined
       ? toIso(i.value) || (i.value.trim() ? i.value.trim() : '')
+      : i.type === 'password'
+      ? i.value.trim()
       : clean2(digitBox(i) ? latin(i.value) : i.value, i.nodeName);
   for (const b of $$('.box[data-n]', root)) o[b.dataset.n] = JSON.parse(b.dataset.v);
   return o
@@ -13026,7 +13182,24 @@ const digitBox = t =>
     try { t.setSelectionRange(a, a) } catch { }
   };
 
-const clean2 = (v, n) => n === 'TEXTAREA' ? v.replace(/[\u2066-\u2069]/g, '').replace(/\s+$/, '') : v.trim();
+const clean2 = (v, n) =>
+  n === 'TEXTAREA' ? v.replace(/[\u2066-\u2069]/g, '').replace(/\s+$/, '') : v.replace(HIDT, '').trim();
+
+document.addEventListener(
+  'input',
+  e => {
+    const t = e.target;
+    if (t.nodeName !== 'INPUT' || e.isComposing || !/^(text|search|tel|url|email)$/.test(t.type) ||
+        /password/.test(t.autocomplete)) return;
+    const v = t.value.replace(HIDT, '');
+    if (v === t.value) return;
+    let a = v.length;
+    try { if (t.selectionStart != null) a = t.value.slice(0, t.selectionStart).replace(HIDT, '').length } catch { }
+    t.value = v;
+    try { t.setSelectionRange(a, a) } catch { }
+  },
+  true
+);
 
 document.addEventListener('input', e => {
   const t = e.target;
@@ -14278,7 +14451,7 @@ const lateWhy = c => {
 };
 
 const lateCases = () => cached('late' + today(), () => openCases().filter(lateWhy).sort(by(lastTouch)));
-const lackAll = () => cached('lackall', () => new Map(live('person').filter(p => !p.gone).map(p => [p.id, lacking(p)]).filter(
+const lackAll = () => cached('lackall', () => new Map(live('person').filter(p => !p.gone).map(p => [p.id, lacks(p)]).filter(
   x => x[1].length
 )));
 
@@ -14349,9 +14522,11 @@ const peopleList = () => {
   if (U.f === 'soon' && !AL.any()) U.f = 'all';
   let L = live('person');
   if (w.length) {
-    const H = hay.person(), own = new Map(homesIn(U.q).map(h => [h.person, h]));
-    L = L.filter(p => hits(H.get(p.id), w) || own.has(p.id));
-    for (const p of L) if (!hits(H.get(p.id), w)) areaWhy.m.set(p.id, own.get(p.id))
+    const H = hay.person(),
+      own = new Map(homesIn(U.q).map(h => [h.person, h])),
+      R = new Set(sift(U.q, L, p => H.get(p.id), own.size > 0));
+    L = L.filter(p => R.has(p) || own.has(p.id));
+    for (const p of L) if (!R.has(p)) areaWhy.m.set(p.id, own.get(p.id))
   }
   if (U.f === 'stay') L = L.filter(p => stayOf(p.id));
   else if (U.f === 'nostay') L = L.filter(p => !p.gone && !stayOf(p.id));
@@ -14389,7 +14564,7 @@ const peopleList = () => {
 const goneTag = p => html`<span class="chip sq" data-tip="في ${dmy(p.gone)}، والتنبيهات متوقفة">${ic('out')}${isWoman(p) ? 'غادرت' : 'غادر'} نهائياً</span>`;
 
 const personCard = (p, w) => {
-  const C = casesOf(p.id), s = stayOf(p.id), H = ownHomes(p.id), ph = personPhones(p);
+  const C = casesOf(p.id), s = stayOf(p.id), H = ownHomes(p.id), ph = personPhones(p), [t1, whose] = telHit(p, w);
   return html`<article class="card pc" data-k="${p.id}" data-go="person/${p.id}" role="button" tabindex="0"><div class="row" style="gap:13px">${avatar(p, 'm')}<div class="grow"><div class="nm c2">${mark(p.name, w)}</div>${
     p.name_en
       ? html`<div class="dim xs cut ltr" style="display:block;text-align:right">${mark(p.name_en, w)}</div>`
@@ -14397,9 +14572,15 @@ const personCard = (p, w) => {
   }</div></div><div class="row wrap" style="gap:4px 16px;min-height:26px">${
     p.pid ? html`<span class="mut sm ltr">${mark(p.pid, w)}</span>` : ''
   }${
-    ph.length
-      ? html`<span class="mut sm ltr">${mark(ph[0].show, w)}</span><button class="ib s pwa" data-act="waPerson" data-id="${p.id}" title="واتساب" aria-label="واتساب ${p.name}">${ic('wa')}</button>`
+    t1
+      ? html`<span class="mut sm ltr">${mark(t1.show, w)}</span>${
+          whose ? html`<span class="dim sm">${whose}</span>` : ''
+        }`
       : html`<span class="dim sm">بلا رقم هاتف</span>`
+  }${
+    ph.length
+      ? html`<button class="ib s pwa" data-act="waPerson" data-id="${p.id}" title="واتساب" aria-label="واتساب ${p.name}">${ic('wa')}</button>`
+      : ''
   }</div>${w && w.length ? html`<div class="nowb">${nowOf(p.id, 1)}</div>` : ''}<div class="ft">${secTag('person', p)}<span class="chip sq">${ic('folder')}${count(C.length, 'معاملة')}</span>${
     p.gone ? goneTag(p) : s && s.end ? val(s.end, conf('stayDays'), 'تنتهي الإقامة') : ''
   }${H.length ? html`<span class="chip sq">${ic('house')}${count(H.length, 'عقار')}</span>` : ''}${
@@ -14554,7 +14735,7 @@ Pages.people = () => {
                 areaHead(L, i, t => html`<tr data-k="arh" class="j-gr"><td colspan="9"><div class="gp">${t}</div></td></tr>`)
               }<tr data-k="${p.id}" data-go="person/${p.id}" tabindex="0" role="button"><td><div class="row">${avatar(p)}<div><div class="b">${mark(p.name, w)} ${secTag('person', p)}${p.gone ? goneTag(p) : ''}</div><div class="dim xs ltr">${mark(p.name_en || '', w)}</div></div></div></td>${
                 U.f === 'lack' ? html`<td class="lkc">${(lackAll().get(p.id) || []).join('، ')}</td>` : ''
-              }<td class="ltr" style="display:table-cell">${mark(p.pid || '', w)}</td><td>${tel(personPhones(p).slice(0, 1))}</td><td>${
+              }<td class="ltr" style="display:table-cell">${mark(p.pid || '', w)}</td><td>${tel([telHit(p, w)[0]].filter(Boolean))}</td><td>${
                 p.ppexp
                   ? html`<span class="nw" data-tip="تاريخ انتهاء الجواز">${dmy(p.ppexp)}</span>`
                   : passportOf(p.id)
@@ -14826,7 +15007,10 @@ const casesList = book => {
           ? c => (c.book || '').startsWith(book)
           : spanOf(book) ? c => c.book >= spanOf(book)[0] && c.book <= spanOf(book)[1] : c => c.book === book
       );
-  if (w.length) { const H = hay.case(); L = L.filter(c => hits(H.get(c.id), w)) }
+  if (w.length) {
+    const H = hay.case(), R = new Set(sift(U.q, live('case'), c => H.get(c.id)));
+    L = L.filter(c => R.has(c))
+  }
   if (U.st) L = L.filter(c => U.st === '~open' ? isOpen(c) : U.st === '~none' ? !c.status : c.status === U.st);
   if (U.lw) L = L.filter(c => U.lw === '~law' ? withLaw(c) : (c.lawyer || []).includes(U.lw) || lawOf(c) === U.lw);
   if (U.ty) L = L.filter(c => (c.types || []).includes(U.ty));
@@ -14846,7 +15030,7 @@ const caseSub = (c, p, w) =>
   !w.length && isOpen(c) && (c.next || c.nextDate)
     ? html`<span class="${c.nextDate && left(c.nextDate) < 0 ? 'oldt' : ''}">${ic('cal')}${lt(c.next || 'موعد')}${c.nextDate ? `، ${until(c.nextDate)}` : ''}</span>`
     : snip(
-        w.length && c.note && !hits(fold(c.text || ''), w) && w.some(x => fold(c.note).includes(x))
+        w.length && c.note && !hits(fold(c.text || ''), w) && w.some(x => at1(fold(c.note), x) >= 0)
           ? c.note
           : c.text || c.note || p.pid || '',
         w
@@ -15501,13 +15685,13 @@ function newPerson(files, pre = {}, after) {
     }</div></section><div data-notes class="col" style="margin-bottom:12px"></div>
   <section class="grp"><div class="gh">${ic('passport')}بيانات الجواز</div><div class="fg">${fields(PASSF, pre)}</div></section><section class="grp"><div class="gh">${ic('phone')}التواصل</div><div class="fg">${fields(TELF, splitTel(pre))}${
       field('email', 'البريد الإلكتروني', '', { ltr: true })
-    }${field('addr', 'العنوان في تركيا', '')}</div></section><details class="grp" data-g="more"><summary class="gh" style="cursor:pointer;margin:0">${ic('users')}الطوارئ وسبب الوجود<span class="mut sm end" style="font-weight:400">يُستحسن تعبئتها</span></summary><div style="margin-top:13px">${moreFields({})}</div></details>
+    }${field('addr', 'العنوان في تركيا', '')}</div></section><details class="grp" data-g="more"><summary class="gh" style="cursor:pointer;margin:0">${ic('users')}الطوارئ وسبب الوجود<span class="mut sm end" style="font-weight:400">اختياري</span></summary><div style="margin-top:13px">${moreFields({})}</div></details>
   <details class="grp" data-g="stay"><summary class="gh" style="cursor:pointer;margin:0">${ic('card')}الإقامة التركية<span class="mut sm end" style="font-weight:400">اختياري</span></summary><div class="fg" style="margin-top:13px">${fields(STAYF)}</div></details><details class="grp" data-g="deed"><summary class="gh" style="cursor:pointer;margin:0">${ic('house')}العقار في تركيا<span class="mut sm end" style="font-weight:400">اختياري</span></summary><div class="fg" style="margin-top:13px">${fields(HOMEF)}</div></details>
   <details class="grp" data-g="case"><summary class="gh" style="cursor:pointer;margin:0">${ic('folder')}معاملة جديدة لهذا المواطن<span class="mut sm end" style="font-weight:400">اختياري</span></summary><div class="fg" style="margin-top:13px">${
       field('c_types', 'نوع الطلب', [], { type: 'tags', list: 'types' })
     }${field('c_status', 'وضع المعاملة', 'لم يتم البدء', { type: 'pick', list: 'status', free: false })}${
       field('c_text', 'تفاصيل المعاملة', '', { type: 'area', full: true })
-    }</div><div class="note i1" data-hsh hidden style="margin-top:14px">${ic('lock')}<div>${autoSay()}</div></div><div style="margin-top:14px">${swRow('c_urg', false, 'عاجل')}</div>${
+    }</div><div style="margin-top:14px">${reqHint}</div><div class="note i1" data-hsh hidden style="margin-top:14px">${ic('lock')}<div>${autoSay()}</div></div><div style="margin-top:14px">${swRow('c_urg', false, 'عاجل')}</div>${
       !Team.user || mayHush()
         ? html`<div style="margin-top:14px">${
             swRow('c_hush', false, 'المعاملة سرية', 'تُخفى هذه المعاملة وحدها، ويبقى ملف المواطن ظاهراً.')
@@ -15593,6 +15777,7 @@ function newPerson(files, pre = {}, after) {
     if (whoBox._h !== ih) { whoBox._h = ih; whoBox.innerHTML = ih }
     if (same && !S.known) { S.known = 1; $('[data-g="case"]', d).open = true }
     $('[data-hsh]', d).hidden = (same && same.sec) || !autoType(v.c_types);
+    $('[data-rqh]', d).hidden = !!(same && same.gone) || !reqAsk(v.c_types, v.c_status);
     const w = S.busy
       ? 'جارٍ قراءة الوثائق'
       : W2
@@ -15712,11 +15897,12 @@ function newPerson(files, pre = {}, after) {
       if (it.stay) await add(it.stay, { person: o.p, stay: o.s, kind: 'stay' });
       if (it.deed) await add(it.deed, { person: o.p, home: o.h, kind: 'deed' });
       for (const x of S.rest()) await add(x, S.linkOf(x, ids2));
-      d.shut(true);
+      const shut = d.shut(true),
+        told = () => toast(same ? `أُضيفت البيانات إلى ملف ${same.name}` : `أُضيف ${pf.name}`, {
+          undo: () => { t.undo(); tx(w => ids.forEach(i => w('file', i, { del: 1 }))); if (!same) go('people') }
+        });
       if (after) after(o.p); else go('person/' + o.p);
-      toast(same ? `أُضيفت البيانات إلى ملف ${same.name}` : `أُضيف ${pf.name}`, {
-        undo: () => { t.undo(); tx(w => ids.forEach(i => w('file', i, { del: 1 }))); if (!same) go('people') }
-      });
+      if (o.c && !after && !later2.length) reqNew(o.c, shut, told); else told();
       if (later2.length) newPerson(later2);
     } catch (e) { save.disabled = false; oops(e) }
   };
@@ -16380,7 +16566,7 @@ function personPick(title, done, allowNew, q0 = '', now1) {
     const w = words(i.value),
       H = hay.person(),
       L0 = w.length
-        ? nearFirst(i.value, live('person').filter(p => hits(H.get(p.id), w)))
+        ? nearFirst(i.value, sift(i.value, live('person'), p => H.get(p.id)))
         : live('person').slice().sort(by(p => p._u, -1)),
       near = w.length && !L0.length ? nearTo(i.value) : [],
       L = (L0.length ? L0 : near).slice(0, 8);
@@ -19086,7 +19272,7 @@ function newCase(pid, files, pre = {}, after) {
     cls: 'w2',
     title: 'معاملة جديدة',
     body: html`<div class="row" style="margin-bottom:16px;padding:12px 14px;background:var(--soft);border-radius:13px">${avatar(p)}<div class="grow"><div class="b">${p.name}</div><div class="mut sm ltr">${p.pid || ''}</div></div><button class="btn s g" data-chg>تغيير المواطن</button></div>
-  <div class="fg">${field('types', 'نوع الطلب', [], { type: 'tags', list: 'types', full: true, req: true })}<div data-same style="grid-column:1/-1;display:contents"></div><div class="note i1" data-hsh hidden style="grid-column:1/-1">${ic('lock')}<div>${autoSay()}</div></div>${
+  <div class="fg">${field('types', 'نوع الطلب', [], { type: 'tags', list: 'types', full: true, req: true })}<div data-same style="grid-column:1/-1;display:contents"></div><div class="note i1" data-hsh hidden style="grid-column:1/-1">${ic('lock')}<div>${autoSay()}</div></div>${reqHint}${
       field('text', 'تفاصيل المعاملة', pre.text || '', { type: 'area', full: true, rows: 4, ph: 'ماذا يحتاج المواطن؟' })
     }${field('status', 'وضع المعاملة', 'لم يتم البدء', { type: 'pick', list: 'status', free: false })}${
       field('date', 'التاريخ', today(), { type: 'date' })
@@ -19148,9 +19334,13 @@ function newCase(pid, files, pre = {}, after) {
     $('[data-same]', d).innerHTML = c
       ? html`<div class="note w1" style="grid-column:1/-1;align-items:center">${ic('info')}<div class="grow">في ملفه معاملة مفتوحة من النوع نفسه: <b><bdi dir="ltr">${refX(c)}</bdi></b>، ${c.status || 'بلا وضع'}، آخر تحديث ${until(lastTouch(c))}.</div><button type="button" class="btn s" data-old="${c.id}">فتحها</button></div>`.s
       : '';
-    $('[data-hsh]', d).hidden = p.sec || !autoType([...T])
+    $('[data-hsh]', d).hidden = p.sec || !autoType([...T]);
+    $('[data-rqh]', d).hidden = !!p.gone || !reqAsk([...T], values(d).status)
   };
-  d.addEventListener('pick', e => { if (e.detail.n === 'types') { setErr($('[data-f-n="types"]', d)); twin() } });
+  d.addEventListener('pick', e => {
+    if (e.detail.n === 'types') setErr($('[data-f-n="types"]', d));
+    if (['types', 'status'].includes(e.detail.n)) twin()
+  });
   d.addEventListener('click', e => { if (e.target.closest('[data-f-n="types"]')) setTimeout(twin, 0) });
   const fl = () => {
     $('[data-fl]', d).innerHTML = html`${
@@ -19228,12 +19418,12 @@ function newCase(pid, files, pre = {}, after) {
       const r = await addSoon(f, { person: pid, case: t.value, kind: 'doc' });
       if (!r.dup) ids.push(r.id)
     }
-    d.shut(true);
+    const shut = d.shut(true);
     if (after) after(t.value);
     go('case/' + t.value);
-    toast(`سُجّلت المعاملة بالرقم ${refX(get('case', t.value))}`, {
+    reqNew(t.value, shut, () => toast(`سُجّلت المعاملة بالرقم ${refX(get('case', t.value))}`, {
       undo: () => { t.undo(); tx(w => ids.forEach(i => w('file', i, { del: 1 }))); go('person/' + pid) }
-    });
+    }))
   };
 }
 
@@ -19696,7 +19886,7 @@ Pages.case = id => {
               : html`<button class="btn s p" data-act="restore" data-e="person" data-id="${dead.id}">استعادة الملف</button>`
           }</div>`
         : ''
-    }${startHint(c, N2)}<div class="j-pa">${bts}</div>${ordersFor(c)}
+    }${startHint(c, N2)}<div class="j-pa">${bts}</div>${ordersFor(c)}${reqCard(c)}
   <div class="j-cas"><div class="col"><section class="card j-log" data-k="tl"><div class="hd"><h2>سجل المتابعة</h2>${
       n1
         ? html`<span class="mut sm cut" data-k="ln">آخر متابعة ${until(n1.d)}، ${dmy(n1.d)}${same ? '' : html`: ${lt(n1.t)}`}</span>`
@@ -20523,15 +20713,7 @@ const lackLine = p => {
 };
 
 Act.lackRun = () => {
-  const Q = peopleList().filter(p => lackAll().has(p.id)).map(p => p.id),
-    F = {
-      'الهاتف': () => fields(TELF, {}),
-      'تاريخ انتهاء الجواز': () => field('ppexp', 'تاريخ انتهاء الجواز', '', { type: 'date' }),
-      'الرقم الشخصي': () => field('pid', 'الرقم الشخصي', '', { type: 'num' }),
-      'ولي الأمر': () => html`${field('gName', 'اسم ولي الأمر', '')}${
-        field('gTel', 'هاتف ولي الأمر', '', { type: 'tel' })
-      }`
-    };
+  const Q = peopleList().filter(p => lackAll().has(p.id)).map(p => p.id), F = { 'رقم الهاتف': () => fields(TELF, {}) };
   if (!Q.length || noAdd()) return;
   let i = 0, done = 0, p = null;
   const put = () => Object.fromEntries(Object.entries(values(d)).filter(x => x[1])),
@@ -20558,7 +20740,7 @@ Act.lackRun = () => {
     const L = lackAll().get(p.id),
       f = passportOf(p.id),
       W = L.filter(x => F[x]),
-      rd = f && canCut(f) && (L.includes('تاريخ انتهاء الجواز') || L.includes('الرقم الشخصي'));
+      rd = f && canCut(f) && !(p.ppexp && p.pid);
     B.innerHTML = html`${voyage(i / Q.length)}<div class="mut sm" style="margin-bottom:12px">${num(i + 1)} من ${num(Q.length)}</div><div class="row wrap" style="gap:14px;margin-bottom:16px">${avatar(p, 'm')}<div class="grow"><h3 style="font-size:17px">${p.name}</h3><div class="mut sm">ينقصه: ${L.join('، ')}</div></div>${
       f ? '' : html`<button class="btn s" data-lp>${ic('passport')}إضافة صورة الجواز</button>`
     }</div><div class="${f ? 'newp' : ''}">${
@@ -20712,7 +20894,7 @@ Pages.person = id => {
         : v2 ? html`<span class="st bad"><span>إقامة منتهية</span></span>` : ''
     }${
       minor(p)
-        ? html`<span class="chip sq" data-tip="دون الثامنة عشرة، ويحتاج إلى ولي أمر">${ic('user')}قاصر</span>`
+        ? html`<span class="chip sq" data-tip="دون الثامنة عشرة">${ic('user')}قاصر</span>`
         : ''
     }${age ? html`<span class="st new"><span>${age}</span></span>` : ''}</div></div>
   <div class="j-fa"><button class="btn wa" data-act="waPerson" data-id="${id}">${ic('wa')}واتساب</button><button class="btn p" data-act="newCase" data-id="${id}">${ic('plus')}معاملة جديدة</button><button class="btn" data-act="editPerson" data-id="${id}">${ic('edit')}تعديل</button>${
@@ -20771,7 +20953,7 @@ Pages.person = id => {
       O.length
         ? tripCard(
             O[0],
-            html`${
+            html`${reqLine(id)}${
               O.slice(1, 4).map(c => html`<button class="li" data-k="o${c.id}" data-act="case" data-id="${c.id}">${px(typePic(c), 'j-li')}<span class="grow"><span class="b">معاملة ${(c.types || []).join('، ') || 'مفتوحة'}${c.urg ? urgTag : ''}${secTag('case', c)}</span><span class="mut sm cut">${lastStep(c)}${
                 c.resp && crew().length > 1 ? `، المسؤول: ${whoName(c.resp)}` : ''
               }</span></span>${stChip(c.status)}</button>`)
@@ -20825,7 +21007,7 @@ Pages.person = id => {
   ${famCard(p)}
   <section class="card pad" data-k="em"><div class="row" style="margin-bottom:6px"><h2 class="h2 grow">الاتصال في الطوارئ</h2>${
       canAdd() && !em.length ? html`<button class="lk" data-act="editPerson" data-id="${id}">إضافة</button>` : ''
-    }</div>${em.length ? em : html`<p class="mut sm">من نتصل به إذا أصابه مكروه؟ لم يُسجَّل أحد بعد.</p>`}</section></div></div>
+    }</div>${em.length ? em : html`<p class="mut sm">لم تُسجَّل جهة اتصال. أضفها إن أردت.</p>`}</section></div></div>
   <section class="docs"><div class="card doc" data-k="pass"><div class="hd">${px('passport')}<h2 class="grow">جواز السفر</h2>${
       OP.length
         ? html`<button class="btn s g" data-act="oldPasses" data-id="${id}">السابقة (${num(OP.length)})</button>`
@@ -21818,7 +22000,7 @@ const casePick = (title, sub, done, fresh, own) => {
   const show = () => {
     const w = words(i.value),
       H = w.length && hay.case(),
-      L = (w.length ? O.filter(c => hits(H.get(c.id), w)) : O).slice(0, 8);
+      L = (w.length ? sift(i.value, O, c => H.get(c.id)) : O).slice(0, 8);
     r.innerHTML = html`<div class="gp">${L.length ? 'المعاملات المفتوحة' : 'لا توجد معاملة مفتوحة بهذا الاسم'}</div>${
       L.map((c, n) => html`<button class="ri ${n ? '' : 'on'}" data-c="${c.id}">${avatar(personOf(c.person))}<span class="grow" style="min-width:0"><span class="b cut" style="display:block">${mark(nameOf(c.person), w)}</span><span class="mut xs cut" style="display:block">${
         [refX(c), (c.types || []).join('، ')].filter(Boolean).join('، ')
@@ -22706,8 +22888,12 @@ const secView = () => {
       labelOf(...b).replace(/^معاملة /, ''),
       'ar'
     )),
-    L = all.filter(([e, x]) =>
-      (!w.length || hits(fold(labelOf(e, x)), w)) && (!U.u || (U.u === '-' ? !W(x).length : W(x).includes(U.u))));
+    HP = w.length ? hay.person() : null,
+    HC = w.length ? hay.case() : null,
+    L = sift(U.q, all, ([e, x]) => fold(labelOf(e, x)) + (e === 'case' ? HC : HP).get(x.id)).filter(
+      ([, x]) =>
+        !U.u || (U.u === '-' ? !W(x).length : W(x).includes(U.u))
+    );
   const row = ([e, x]) => {
     const V = W(x),
       p = e === 'case' ? personOf(x.person) : null,
@@ -22723,7 +22909,7 @@ const secView = () => {
         : html`<b class="sm">لا أحد</b>`
     }</div></div><button class="btn s" data-act="secEdit" data-e="${e}" data-id="${x.id}">${ic('lock')}تغيير</button></div>`
   };
-  return html`${hushCard()}<div class="bar"><label class="inp">${ic('search')}<input data-live="sec" value="${U.q}" placeholder="اسم المواطن" aria-label="بحث في الملفات السرية"></label><button class="fl ${U.u ? 'on' : ''}" data-act="secUser">${ic('user')}<span class="cut">${
+  return html`${hushCard()}<div class="bar"><label class="inp">${ic('search')}<input data-live="sec" value="${U.q}" placeholder="اسم المواطن أو رقمه" aria-label="بحث في الملفات السرية"></label><button class="fl ${U.u ? 'on' : ''}" data-act="secUser">${ic('user')}<span class="cut">${
     U.u === '-' ? 'لا يراها غيرك' : U.u ? 'ما يراه ' + (DB.user.get(U.u) || {}).name : 'كل المستخدمين'
   }</span>${ic('down')}</button><span class="grow"></span><button class="btn" data-act="secNew">${ic('lock')}جعل ملف سرياً</button></div>
   ${
@@ -22799,6 +22985,19 @@ const didOf = w => {
   return D || (v === 'add' ? ['أضاف', enOf(e, x)] : ['عدّل', enOf(e, x)])
 };
 
+const manHay = p => {
+  const M = cached('whom', () => new Map);
+  if (!M.has(p.id))
+    M.set(
+      p.id,
+      hayOf([
+        p.name, p.name_en, glue(p.name), glue(p.name_en), p.pid, ...(p.alt || []), p.ppno, p.trid,
+        ...telsOf(p).flatMap(([x]) => [x.n, x.show])
+      ])
+    );
+  return M.get(p.id)
+};
+
 const workHay = w =>
   cached('whay', () => new Map).get(w.D || w.o) ||
     (() => {
@@ -22807,22 +23006,23 @@ const workHay = w =>
         u = w.D ? { name: w.D[1] } : userOf(w.o.u, w.o.b),
         p = x && (r[0] === 'person' ? x : holder(DB.person.get(x.person))),
         a = w.k === 'del' ? w.o.f.nm || '' : '',
-        s = fold([u.name, p && p.name, p && p.name_en, p && p.pid, r && r[0] === 'case' ? refOf(x) : '', a].filter(
-          Boolean
-        ).join(' '));
+        s = hayOf([u.name, r && r[0] === 'case' ? refOf(x) : '', a]) + (p ? manHay(p) : '');
       cached('whay', () => new Map).set(w.D || w.o, s);
       return s
     })();
 
 const workList = () => {
   const U = UI.team,
-    w = words(U.q),
     [a, z] = workSpan(),
     t0 = a ? +parseIso(a) * 1000 : 0,
     t1 = z ? +parseIso(shiftIso(z, 1)) * 1000 : Infinity;
-  return works().filter(x =>
-    (!U.u || (U.u === 'o' ? !x.o.u : x.to ? x.to.includes(U.u) : x.o.u === U.u)) && x.k === U.k && x.o.t >= t0 &&
-      x.o.t < t1 && (!w.length || hits(workHay(x), w)))
+  return sift(
+    U.q,
+    works().filter(x =>
+      (!U.u || (U.u === 'o' ? !x.o.u : x.to ? x.to.includes(U.u) : x.o.u === U.u)) && x.k === U.k && x.o.t >= t0 &&
+        x.o.t < t1),
+    workHay
+  )
 };
 
 const workSets = L => {
@@ -22907,7 +23107,7 @@ const worksView = () => {
     G = workSets(L.slice(0, 4000)),
     n = Math.min(U.n, G.length),
     D = group(G.slice(0, n), g => isoOf(new Date(g.at / 1000)));
-  return html`<div class="bar"><label class="inp">${ic('search')}<input data-live="team" value="${U.q}" placeholder="اسم مواطن أو موظف" aria-label="بحث في سجل الأعمال"></label><button class="fl ${U.u ? 'on' : ''}" data-act="workUser">${ic('user')}<span class="cut">${
+  return html`<div class="bar"><label class="inp">${ic('search')}<input data-live="team" value="${U.q}" placeholder="مواطن أو رقم أو موظف" aria-label="بحث في سجل الأعمال"></label><button class="fl ${U.u ? 'on' : ''}" data-act="workUser">${ic('user')}<span class="cut">${
     U.u === 'o' ? 'أنت' : U.u ? (DB.user.get(U.u) || {}).name : 'كل المستخدمين'
   }</span>${ic('down')}</button><button class="fl ${U.p ? 'on' : ''}" data-act="workWhen">${ic('cal')}<span class="cut">${spanName()}</span>${ic('down')}</button><span class="grow"></span>${
     G.length ? html`<button class="btn s" data-act="workPrint">${ic('print')}طباعة</button>` : ''
@@ -23572,6 +23772,7 @@ const guideList = () => [
     [
       PHONE ? 'خانة البحث في الأعلى تبحث في كل شيء.' : `اضغط ${KK} من أي مكان.`,
       'اكتب جزءاً من الاسم أو الرقم الشخصي أو الهاتف أو رقم المعاملة. وآخر أربعة أرقام من الهاتف تكفي.',
+      'الصق رقم الهاتف كما نسخته من واتساب، أو اكتبه بإشارة + أو 00 أو بلا رمز الدولة، بفراغات أو من دونها.',
       ...(
         Team.may('homes')
           ? ['اكتب اسم المنطقة بالعربية أو بالتركية، فتظهر كل العقارات المسجلة فيها ومعها أصحابها.']
@@ -23591,7 +23792,8 @@ const guideList = () => [
   [
     'رسالة متطلبات الإقامة',
     [
-      'في ملف المواطن، تحت «الوثائق»: اختر نوع الطلب وسبب الإقامة، فتُكتب الأوراق المطلوبة باسم المواطن.',
+      'إذا اخترت لمعاملة جديدة النوع «إقامة» فُتحت الرسالة وحدها بعد الحفظ، وتبقى في صفحة المعاملة حتى تُرسل.',
+      'وتجدها دائماً في ملف المواطن، تحت «الوثائق»: اختر نوع الطلب وسبب الإقامة، فتُكتب الأوراق المطلوبة باسمه.',
       'انسخها أو افتحها في واتساب، ويُسجَّل ذلك في ملفه.',
       ...(Team.user ? [] : ['إذا تغيّرت المتطلبات فعدّل النص من الإعدادات، «الرسائل».'])
     ]
@@ -23630,7 +23832,7 @@ const guideList = () => [
     [
       'الملفات الناقصة',
       [
-        'في «المواطنون»، «ملفات ناقصة» تكتب بجانب كل اسم ما ينقصه.',
+        'الملف ناقص إذا لم تكن فيه صورة الجواز أو رقم الهاتف. وفي «المواطنون»، «ملفات ناقصة» تكتب ذلك بجانب كل اسم.',
         '«إكمالها واحداً بعد واحد» يعرض الخانات الفارغة وحدها ثم ينتقل إلى التالي.',
         'من غادر تركيا نهائياً يُسجَّل ذلك في ملفه، وتتوقف تنبيهاته.'
       ]
@@ -23771,11 +23973,13 @@ const nowOf = (id, k = 2) => {
 };
 
 const ranker = q => {
-  const t = telQ(q),
-    W = t.split(' ').filter(Boolean),
+  const W = words(q),
     D = W.filter(w => /^\d+$/.test(w)),
-    L = W.filter(w => !/^\d+$/.test(w)),
-    s = L.join(' ');
+    L0 = W.filter(w => !/^\+?\d+$/.test(w)),
+    L1 = L0.filter(w => !SONW.has(w)),
+    L = L1.length ? L1 : L0,
+    s = L0.join(' '),
+    J = D.length > 1 ? D.join('') : '';
   const num1 = (p, d) => {
     const own = phones(allTel(p)), ids = [p.pid, p.ppno, p.trid].filter(Boolean).map(String);
     return ids.includes(d) || own.some(x => x.n.endsWith(d))
@@ -23795,9 +23999,16 @@ const ranker = q => {
     if (L.every(w => N.some(x => x.startsWith(w) || x.startsWith('ال' + w)))) return 3;
     return L.every(w => n.includes(w)) ? 4 : 9
   };
+  const nums = p => {
+    const j = J ? num1(p, J) : 3;
+    return j < 3 ? j : D.reduce((k, d) => k + num1(p, d), 0) / D.length + (J ? 3 : 0)
+  };
   return p =>
-    (s ? Math.min(one(fold(p.name)), one(fold(p.name_en)) + .1) : 0) +
-      (D.length ? D.reduce((k, d) => k + num1(p, d), 0) / D.length : 0);
+    (
+      s
+        ? Math.min(one(fold(p.name)), one(glue(p.name)), one(fold(p.name_en)) + .1, one(glue(p.name_en)) + .1)
+        : 0
+    ) + (D.length ? nums(p) : 0);
 };
 
 const nearFirst = (q, L) => {
@@ -23809,17 +24020,42 @@ const latWords = s => up(s).split(/[^A-Z]+/).filter(w => w.length > 1 && !/^(AL|
   skel = w => skAr(w.length > 2 ? w.replace(/ه$/, '') : w),
   softOn1 = c => /[اعويAEIOUWY]/.test(c);
 
+const off1 = (a, b) => {
+  if (a === b || Math.min(a.length, b.length) < 7 || Math.abs(a.length - b.length) > 1) return false;
+  const [i, j] = ends(a, b);
+  return one1(a, b) || (a.length === b.length && i + j === a.length - 2 && a[i] === b[i + 1] && a[i + 1] === b[i])
+};
+
+const nearNum = (q, k) => {
+  const N = words(q).map(x => x.replace(/[^\p{L}\d]+/gu, '')).filter(x => /\d{6}/.test(x));
+  if (N.length !== 1) return [];
+  return live('person').filter(p =>
+    [
+      ...telsOf(p).map(([x]) => natl(x.n)),
+      p.pid,
+      p.trid,
+      ...(p.alt || []),
+      p.ppno && fold(p.ppno).replace(/[^\p{L}\d]+/gu, '')
+    ]
+      .some(x => x && off1(N[0], String(x)))).sort(by(p => p._u, -1)).slice(0, k)
+};
+
 const nearBook = () => cached('nearb', () => live('person').map(p => ({
   p,
+  S: [p.name, p.name_en].map(x => fold(x).replace(/[^\p{L}]+/gu, '')).join(' '),
   A: canon(p.name).map(w => [w, skel(w)]),
   E: latWords(p.name_en || '').map(w => [w, skEn(w)])
 })));
 
 const nearTo = (q, k = 5) => {
-  const t = fold(q);
-  if (/\d/.test(t) || t.replace(/ /g, '').length < 3) return [];
+  const t = fold(q), g = t.replace(/[^\p{L}]+/gu, '');
+  if (/\d/.test(t)) return nearNum(q, k);
+  if (g.length < 3) return [];
+  const one = g.length > 5 ? nearBook().filter(X => X.S.includes(g)) : [];
+  if (one.length) return one.map(X => X.p).sort(by(p => p._u, -1)).slice(0, k);
   const lat = !/[\u0600-\u06ff]/.test(t), W = lat ? latWords(t) : canon(t);
-  if (!W.length || W.length > 6) return [];
+  if (!W.length || W.length > 8) return [];
+  const spare = W.length > 4 ? 2 : W.length > 2 ? 1 : 0;
   const ar = (w, [x]) =>
     w === x
       ? 0
@@ -23850,11 +24086,11 @@ const nearTo = (q, k = 5) => {
   );
   const S = W.map(w => lat ? skEn(w) : '');
   return nearBook().map(X => {
-    let n = 0;
+    let n = 0, out = 0;
     for (let i = 0; i < W.length; i++) {
       const m = lat ? en(W[i], S[i], X) : Math.min(9, ...X.A.map(a => ar(W[i], a)));
-      if (m >= 9) return null;
-      n += m
+      if (m >= 9 && (!i || ++out > spare)) return null;
+      n += m >= 9 ? 3 : m
     }
     const f = X.A[0] && (lat ? S[0] === X.A[0][1] : W[0] === X.A[0][0] || one1(W[0], X.A[0][0]));
     return [n - (f ? .5 : 0), -X.p._u, X.p]
@@ -23878,7 +24114,7 @@ const calls = () => cached('calls', () => live('sub').filter(x => x.k === 'call'
 const callName = x => x.nm || (phones(x.tel)[0] || {}).show || x.tel || 'متصل غير معروف',
   callAt = x => `${dmy(x.date)}${x.time ? ' ' + x.time : ''}`;
 const callText = x => `مكالمة${x.nm ? ' من ' + x.nm : ''}${x.tel ? ` (${(phones(x.tel)[0] || {}).show || x.tel})` : ''}${x.text ? ': ' + x.text : ''}`,
-  hayCall = x => fold([x.nm, x.text, x.tel, ...phones(x.tel).map(y => y.n)].filter(Boolean).join(' '));
+  hayCall = x => hayOf([x.nm, glue(x.nm), x.text, x.tel, ...phones(x.tel).flatMap(y => [y.n, y.show])]);
 
 const caseTels = () => cached('casetels', () => {
   const m = new Map;
@@ -23915,12 +24151,11 @@ const callWho = (tel1, nm) => {
     byC = [...via.keys()].map(i => get('person', i)).filter(Boolean);
   if (byC.length) return { L: byC.slice(0, 3), sure: byC.length === 1, via };
   if (d.length >= 4) {
-    const w = words(tel1), H = hay.person(), L = nearFirst(tel1, live('person').filter(p => hits(H.get(p.id), w)));
+    const H = hay.person(), L = nearFirst(tel1, sift(tel1, live('person'), p => H.get(p.id)));
     if (L.length) return { L: L.slice(0, 3) }
   }
-  const w = words(nm);
   if (fold(nm).length < 3) return { L: [] };
-  const H = hay.person(), L = nearFirst(nm, live('person').filter(p => hits(H.get(p.id), w)));
+  const H = hay.person(), L = nearFirst(nm, sift(nm, live('person'), p => H.get(p.id)));
   return { L: (L.length ? L : nearTo(nm, 3)).slice(0, 3) }
 };
 
@@ -25666,16 +25901,15 @@ const roomsT = s => [
 
 hay.sale = () => cached('hayl', () => new Map([...salesAll().values()].map(s => [
   s.id,
-  fold([
-    hay.home().get(s.home),
+  (hay.home().get(s.home) || '') + hayOf([
     s.loc,
     s.oname,
     s.lname,
     s.note,
     SALEK[stageOf(s)][1],
     ...offersOf(s).flatMap(o => [o.buyer, o.note, o.rsn]),
-    ...phones([s.otel, s.ltel, ...offersOf(s).map(o => o.btel)].filter(Boolean).join('، ')).map(x => x.n)
-  ].filter(Boolean).join(' '))
+    ...phones([s.otel, s.ltel, ...offersOf(s).map(o => o.btel)].filter(Boolean).join('، ')).flatMap(x => [x.n, x.show])
+  ])
 ])));
 
 const stepsIn = s => subsOf('sale', s.id, 'step'),
@@ -25827,9 +26061,10 @@ const SRANK = { offer: 0, deal: 1, find: 2, sold: 3, stop: 4 },
 
 const salesBy = (q, loose) => {
   const F = finder(q, loose), H = hay.sale(), K = homeArea();
-  return F.w.length
-    ? [...salesAll().values()].filter(s => F.hit(H.get(s.id), [...(K.get(s.home) || ['', []])[1], ...areasOf(s.loc)]))
-    : []
+  if (!F.w.length) return [];
+  const R = [...salesAll().values()].filter(s =>
+    F.hit(H.get(s.id), [...(K.get(s.home) || ['', []])[1], ...areasOf(s.loc)]));
+  return R.length || !/\d/.test(F.w.join('')) ? R : sift(q, [...salesAll().values()], s => H.get(s.id))
 };
 
 const salesList = (k = UI.sales.k) => {
@@ -26829,7 +27064,7 @@ function homePick(title, done) {
     i = $('input', d),
     r = $('.rs', d),
     show = () => {
-      const w = words(i.value), H = hay.home(), L = (w.length ? A.filter(h => hits(H.get(h.id), w)) : A).slice(0, 8);
+      const w = words(i.value), H = hay.home(), L = (w.length ? sift(i.value, A, h => H.get(h.id)) : A).slice(0, 8);
       r.innerHTML = html`${
         L.map((h, n) => html`<button class="ri ${n ? '' : 'on'}" data-h="${h.id}">${px(homePic(h), 'j-li')}<span class="grow"><span class="b cut" style="display:block">${mark(homeNm(h), w)}</span><span class="mut xs">${mark(nameOf(h.person), w)}</span></span></button>`)
       }${L.length ? '' : html`<p class="mut center" style="padding:30px">لا توجد نتائج</p>`}`.s;
@@ -27062,12 +27297,59 @@ const reqsOf = id => subsOf('person', id, 'req').slice().reverse(),
   reqWas = x => `${x.how === 'wa' ? 'أُرسلت' : 'نُسخت'} في ${dmy(x.date)}، ${REQ.kind[x.kind] || ''}`,
   reqName = x => [REQ.kind[x.kind], REQ.why[x.why]].filter(Boolean).join('، ');
 
-const reqMark = (id, kind, why, how) => {
+const reqMark = (id, kind, why, how, c) => {
   if (Team.can === 'read') return;
   const x = reqsOf(id).find(x => x.date === today() && x.kind === kind && x.why === why);
   if (x && (x.how === how || how === 'copy')) return;
-  tx(w => w('sub', uid('s'), { k: 'req', person: id, kind, why, how, date: today(), by: Me.name }))
+  tx(w => {
+    w('sub', uid('s'), { k: 'req', person: id, ...(c && { case: c.id }), kind, why, how, date: today(), by: Me.name });
+    if (c && how === 'wa')
+      w('note', uid('n'), {
+        case: c.id,
+        person: id,
+        date: today(),
+        text: `أُرسلت رسالة واتساب إلى المواطن: رسالة متطلبات الإقامة، ${reqName({ kind, why })}`,
+        by: Me.name
+      })
+  })
 };
+
+const REQ1 = +new Date(2026, 11, 31) * 1e3,
+  reqAsk = (types, status) => (types || []).some(t => /[إا]قام/.test(t)) && !grave({ types }) && isOpen({ status }),
+  reqFor = c => !!c && canAdd() && reqAsk(c.types, c.status) && !(personOf(c.person) || { gone: 1 }).gone,
+  reqGone = c => reqsOf(ownerOf(c)).find(x => !c.date || x.date >= c.date),
+  reqDue = c => reqFor(c) && !c._i && c._c >= REQ1 && !reqGone(c),
+  reqCase = id => casesOf(id).find(reqFor);
+
+const reqCard = c => {
+  const x = reqFor(c) && reqGone(c);
+  if (!x && !reqDue(c)) return '';
+  return html`<section class="card j-rc ${x ? 'on' : ''}" data-k="rqc">${px('chat')}<div class="grow"><b>رسالة متطلبات الإقامة</b><span class="mut sm">${
+    x
+      ? `${x.how === 'wa' ? 'أُرسلت' : 'نُسخت'} في ${dmy(x.date)}، ${reqName(x)}`
+      : 'لم تُرسل بعد. الأوراق المطلوبة مكتوبة باسم المواطن، وتختار فيها نوع الطلب وسبب الإقامة.'
+  }</span></div><button class="btn ${x ? 's' : 'wa'}" data-act="reqMsg" data-id="${ownerOf(c)}" data-c="${c.id}">${ic('wa')}${
+    x ? 'إرسال مرة أخرى' : 'إرسال الأوراق المطلوبة'
+  }</button></section>`
+};
+
+const reqLine = id => {
+  const c = casesOf(id).find(reqDue);
+  return !c
+    ? ''
+    : html`<button class="li j-rl" data-k="rql" data-act="reqMsg" data-id="${id}" data-c="${c.id}">${px('chat', 'j-li')}<span class="grow"><span class="b">رسالة متطلبات الإقامة</span><span class="mut sm">لم تُرسل بعد إلى المواطن</span></span><span class="btn wa s">${ic('wa')}إرسال</span></button>`
+};
+
+const reqNew = (id, shut, told) => {
+  const c = get('case', id);
+  if (!reqDue(c)) return void told();
+  shut.then(() => {
+    const d = reqMsg(ownerOf(c), id, true);
+    if (d) d.addEventListener('close', () => { if (Keys.mk && get('case', id) && !reqGone(c)) told() }); else told()
+  })
+};
+
+const reqHint = html`<div class="note i1" data-rqh hidden style="grid-column:1/-1">${ic('list')}<div>بعد الحفظ تُفتح رسالة متطلبات الإقامة جاهزة باسم المواطن، وتختار فيها نوع الطلب وسبب الإقامة.</div></div>`;
 
 const reqRow = p => {
   const x = reqsOf(p.id)[0];
@@ -27089,29 +27371,40 @@ const reqWire = (d, S, f) => d.addEventListener('click', async e => {
   for (const x of $$('[data-rv]', g)) { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b) }
 });
 
-function reqMsg(id) {
+function reqMsg(id, cid, fresh) {
   const p = get('person', id);
   if (!p) return;
   const s = stayOf(id),
     k = (s || {}).kind || '',
+    c = (cid && get('case', cid)) || reqCase(id),
+    w = c ? [c.text, c.note].join(' ') : '',
     S = {
-      kind: s ? 'renew' : 'first',
-      why: /تملك|مالك|عقار/.test(k) || (!/سياح/.test(k) && ownHomes(id).length) ? 'own' : 'tour'
+      kind: /تجديد|يجدد|تمديد/.test(w) ? 'renew' : /[أا]ول مرة/.test(w) || !s ? 'first' : 'renew',
+      why: /سياح/.test(w)
+        ? 'tour'
+        : /تملك|مالك|طابو/.test(w) || /تملك|مالك|عقار/.test(k) || (!/سياح/.test(k) && ownHomes(id).length)
+        ? 'own'
+        : 'tour'
     };
   let made = reqText(p, S.kind, S.why), put, val;
   Team.did('wa', id);
   const d = Wa.compose({
-    list: personPhones(p),
+    list: !c || personPhones(p).some(x => x.ok) ? personPhones(p) : phones(c.phone),
     text: made,
     title: 'رسالة متطلبات الإقامة',
     sub: p.name,
-    save: 'سُجّل الإرسال في ملف المواطن',
+    save: c ? 'سُجّل الإرسال في ملف المواطن وفي المعاملة' : 'سُجّل الإرسال في ملف المواطن',
     wide: 700,
-    top: html`<div class="j-rk">${reqPick('kind', 'نوع الطلب', S.kind)}${reqPick('why', 'سبب الإقامة', S.why)}</div>`,
+    top: html`${
+      fresh
+        ? html`<div class="note i1" data-fresh>${ic('check')}<div>سُجّلت المعاملة بالرقم <bdi dir="ltr">${refX(c)}</bdi>. اختر نوع الطلب وسبب الإقامة، ثم أرسل الأوراق المطلوبة. وإن أجّلتها فستجدها في صفحة المعاملة.</div></div>`
+        : ''
+    }<div class="j-rk">${reqPick('kind', 'نوع الطلب', S.kind)}${reqPick('why', 'سبب الإقامة', S.why)}</div>`,
     wire: (set, now) => { put = set; val = now },
-    copied: () => reqMark(id, S.kind, S.why, 'copy'),
-    then: () => reqMark(id, S.kind, S.why, 'wa')
+    copied: () => reqMark(id, S.kind, S.why, 'copy', c),
+    then: () => reqMark(id, S.kind, S.why, 'wa', c)
   });
+  if (d && fresh) $('[data-no]', d).textContent = 'لاحقاً';
   if (d)
     reqWire(d, S, async (k, v) => {
       if (val().trim() !== made.trim() &&
@@ -27123,9 +27416,10 @@ function reqMsg(id) {
       S[k] = v;
       put(made = reqText(p, S.kind, S.why))
     });
+  return d;
 }
 
-Act.reqMsg = t => reqMsg(t.dataset.id);
+Act.reqMsg = t => reqMsg(t.dataset.id, t.dataset.c);
 
 Act.reqEdit = () => {
   const R = reqOf(),
@@ -29765,13 +30059,25 @@ Act.palette = () => {
       const add = (t, L) => { if (L.length) { G.push([t, R.length, L.length]); R.push(...L) } };
       if (w.length) {
         const hp = hay.person(), hc = hay.case(), hf = hay.file();
-        const P = nearFirst(i.value, live('person').filter(p => hits(hp.get(p.id), w))),
+        const P = nearFirst(i.value, sift(i.value, live('person'), p => hp.get(p.id))),
+          telIn = p => {
+            const [x, t] = telHit(p, w);
+            return x
+              ? html`<span class="ltr" style="margin-inline-end:14px">${mark(x.show, w)}</span>${
+                  t ? html`<span class="dim" style="margin-inline-end:14px">${t}</span>` : ''
+                }`
+              : ''
+          },
+          nos = p => {
+            const a = p.pid
+              ? html`<span class="ltr" style="margin-inline-end:14px">${mark(p.pid, w)}</span>`
+              : '';
+            return telHit(p, w)[2] ? html`${telIn(p)}${a}` : html`${a}${telIn(p)}`
+          },
           pRow = (p, k) => ({
             im: avatar(p),
             t: mark(p.name, w),
-            s: html`${
-              [p.pid, (personPhones(p)[0] || {}).show].filter(Boolean).map(x => html`<span class="ltr" style="margin-inline-end:14px">${mark(x, w)}</span>`)
-            }`,
+            s: nos(p),
             x: stayOf(p.id) && stayOf(p.id).end && left(stayOf(p.id).end) <= conf('stayDays')
               ? val(stayOf(p.id).end, conf('stayDays'), 'تنتهي الإقامة')
               : '',
@@ -29809,23 +30115,24 @@ Act.palette = () => {
         const rk = ranker(i.value),
           pr = new Map,
           cr = c => {
-            if (refOf(c) === i.value.trim() || c.num === i.value.trim()) return -1;
+            if ([refOf(c), c.num].includes(latin(i.value).trim())) return -1;
             const q = personOf(c.person);
             if (!q) return 9;
             if (!pr.has(q.id)) pr.set(q.id, Math.min(4, Math.floor(rk(q))));
             return pr.get(q.id)
           },
-          C = live('case').filter(c => hits(hc.get(c.id), w)).sort(caseOrder).map((c, n) => [cr(c), n, c]).sort(
+          C = sift(i.value, live('case'), c => hc.get(c.id)).slice().sort(caseOrder).map((c, n) => [cr(c), n, c]).sort(
             (a, b) => a[0] - b[0] || a[1] - b[1]
           ).map(x => x[2]),
-          CL = calls().filter(x => hits(hayCall(x), w)),
-          named = P.some(p => hits(fold(`${p.name} ${p.name_en || ''}`), w)),
+          CL = sift(i.value, calls(), hayCall),
+          named = !!P.length &&
+            sift(i.value, P, p => hayOf([p.name, p.name_en, glue(p.name), glue(p.name_en)])).length > 0,
           HM = homesBy(i.value, !named),
           SL = salesBy(i.value, !named),
           place = !named && homesIn(i.value).length > 0,
           hk = place ? 8 : 3,
           homesAll = () => { UI.homes.q = i.value.trim(); go('homes') },
-          FL = live('file').filter(f => hf.has(f.id) && hits(hf.get(f.id), w)).sort(by(f => f._c, -1)),
+          FL = sift(i.value, live('file').filter(f => hf.has(f.id)), f => hf.get(f.id)).sort(by(f => f._c, -1)),
           nf = P.length ? 3 : 6;
         const homes1 = () => add('العقارات', [
           ...(
@@ -29845,9 +30152,7 @@ Act.palette = () => {
             return {
               im: px(homePic(h), 'j-li'),
               t: mark([h.kind || 'عقار', h.district || h.province, h.area].filter(Boolean).join('، '), w),
-              s: html`${mark(p.name || '', w)}${
-                [(personPhones(p)[0] || {}).show].filter(Boolean).map(x => html`<span class="ltr" style="margin-inline-end:14px">${mark(x, w)}</span>`)
-              }`,
+              s: html`${mark(p.name || '', w)}${p.id ? telIn(p) : ''}`,
               x: homeSale(h.id) ? saleTag(homeSale(h.id)) : '',
               f: () => goHome(h)
             }
@@ -29937,7 +30242,7 @@ Act.palette = () => {
         ? G.map(([t, s, n]) => html`<div class="gp">${t}</div>${R.slice(s, s + n).map((r, k) => row(r, s + k))}`.s).join(
             ''
           )
-        : html`<div class="empty" style="padding:44px 20px"><h3>لا توجد نتائج لـ «${i.value}»</h3><p>جرّب جزءاً من الاسم أو الرقم.</p><button class="btn p" data-newp>${ic('plus')}إضافة مواطن ${preOf(i.value)[1]}</button></div>`.s;
+        : html`<div class="empty" style="padding:44px 20px"><h3>لا توجد نتائج لـ «${lt(i.value)}»</h3><p>جرّب جزءاً من الاسم أو الرقم.</p><button class="btn p" data-newp>${ic('plus')}إضافة مواطن ${preOf(i.value)[1]}</button></div>`.s;
       hydrate(b);
       hint()
     },
@@ -29987,15 +30292,17 @@ Act.palette = () => {
 
 const whyCase = (c, w) => {
   const p = personOf(c.person) || {},
-    own = fold([
+    own = hayOf([
       p.name,
       p.name_en,
+      glue(p.name),
+      glue(p.name_en),
       p.pid,
       ...(p.alt || []),
       refOf(c),
       c.num,
-      ...personPhones(p.id ? p : { id: '' }).map(x => x.n)
-    ].filter(Boolean).join(' ')),
+      ...personPhones(p.id ? p : { id: '' }).flatMap(x => [x.n, x.show])
+    ]),
     x = w.filter(y => !own.includes(y));
   if (!x.length) return '';
   for (const [t, L] of [
@@ -30010,14 +30317,14 @@ const whyCase = (c, w) => {
       if (v &&
           x.some(y =>
             fold(String(v)).includes(y) || (/^\d{4,}$/.test(y) && phones(String(v)).some(z => z.n.includes(y)))))
-        return html`<b>${t}:</b> ${t === 'الهاتف' ? html`<bdi dir="ltr">${v}</bdi>` : mark(String(v), w)}`;
+        return html`<b>${t}:</b> ${t === 'الهاتف' ? html`<bdi dir="ltr">${mark(v, w)}</bdi>` : mark(String(v), w)}`;
   return ''
 };
 
 function near(c, w) {
   for (const t of [c.text, c.note, c.body, ...notesOf(c.id).map(n => n.text), c.mgrt])
-    if (t && w.some(x => fold(t).includes(x))) {
-      const f = foldRaw(t), k = Math.max(0, f.indexOf(w.find(x => f.includes(x))) - 30);
+    if (t && w.some(x => at1(fold(t), x) >= 0)) {
+      const f = foldRaw(t), k = Math.max(0, w.map(x => at1(f, x)).find(i => i >= 0) - 30);
       return (k ? '…' : '') + t.slice(k, k + 110)
     }
   return [(c.types || []).join('، '), c.text || c.note].filter(Boolean).join('، ')
