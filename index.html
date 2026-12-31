@@ -6,7 +6,7 @@
 <title>السجل</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-Z3m86VL8sddk9DhtlpSJD84HfrBJJQUKLTgQl7waUZU=' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; frame-src blob:; connect-src 'self' https://oauth2.googleapis.com https://www.googleapis.com https://*.googleusercontent.com data: blob:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'sha256-cBlWV3j89682tIvkgNjhEo7UIR6Ubm+tccUHXJqGCaM=' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; frame-src blob:; connect-src 'self' https://oauth2.googleapis.com https://www.googleapis.com https://*.googleusercontent.com data: blob:; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="app.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="السجل"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f8f6f1">
 <style>@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:url(font-Bold.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:url(font-SemiBold.woff2) format("woff2")}
@@ -1499,12 +1499,15 @@ kbd{font:600 13px/1 var(--font);color:var(--ink3);direction:ltr;white-space:nowr
 }
 .j-hero>:not(.j-way){z-index:1}
 .j-way{position:absolute;bottom:0;left:calc((100% - max(100%,960px))/2);width:max(100%,960px);aspect-ratio:3.2;background:center/100% 100% no-repeat}
-.j-b{position:absolute;top:55.556%;height:44.444%;width:15.278%;background:center/100% 100% no-repeat;opacity:0;transition:opacity .8s var(--ease)}
-.j-b.on{opacity:1}
-.j-b0{left:72.917%}
-.j-b1{left:52.083%}
-.j-b2{left:30.417%}
-.j-b3{left:10.139%}
+
+.j-hero,.j-tw{container-type:inline-size;--b:78cqw}
+.j-ch{--b:calc(100cqw - 68px)}
+[data-k=sl0]{--b:84.4cqw}
+.j-tw{--b:100cqw}
+.j-b {
+  position:absolute; top:55.556%; height:44.444%; width:15.278%; left:calc(50% + var(--b)/2 - var(--b)*(var(--i) + .5)/var(--n) - 7.639%);
+  background:center/100% 100% no-repeat; transition:left 1.6s cubic-bezier(.45,.05,.2,1)
+}
 .calm .j-b{transition:none}
 .j-hi{position:absolute;inset:92px 0 auto;text-align:center;color:var(--m2);pointer-events:none}
 .j-hi h1{font-size:29px;letter-spacing:-.4px;line-height:1.4}
@@ -1536,12 +1539,38 @@ kbd{font:600 13px/1 var(--font);color:var(--ink3);direction:ltr;white-space:nowr
 .j-mini u{width:20px;height:6px;border-radius:3px;box-shadow:inset 0 0 0 1.5px var(--edge)}
 .j-mini .d{background:var(--fill);box-shadow:none}
 .j-mini.x .d{background:var(--new)}
-.j-four{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:13.6px;font-weight:600;line-height:1.45;color:var(--ink2)}
-.j-four.n3{grid-template-columns:repeat(3,1fr)}
-.j-four.n2{grid-template-columns:repeat(2,1fr)}
-.j-four .d,.j-four .ok{color:var(--done)}
+.j-four{display:grid;grid-template-columns:repeat(var(--n),1fr);text-align:center;font-size:13.6px;font-weight:600;line-height:1.45;color:var(--ink2)}
+.j-four .ok{color:var(--done)}
 .j-four .o:not(.ok){color:var(--acc)}
 .j-four .x{color:var(--new)}
+
+
+.j-sb {
+  position:relative; z-index:2; display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); gap:3px; margin-top:-36px; padding:6px;
+  border-radius:20px; background:var(--card); box-shadow:var(--sh1)
+}
+[data-theme=dark] .j-sb{box-shadow:inset 0 0 0 1px var(--line),var(--sh1)}
+.j-sb button {
+  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:54px; padding:5px 10px;
+  border-radius:15px; font-size:14.6px; font-weight:600; line-height:1.4; text-align:center; text-wrap:balance; color:var(--ink2);
+  transition:background .18s,color .18s
+}
+.j-sb button:not([data-act]){cursor:default}
+.j-sb button:not(.on)+button:not(.on)::before {
+  content:""; position:absolute; inset-inline-start:-2px; top:14px; bottom:14px; width:1px; background:var(--line2)
+}
+.j-sb [data-act]:hover{background:var(--soft-acc);color:var(--acc)}
+.j-sb .on{background:var(--fill);color:#fff;box-shadow:var(--shb)}
+.j-sb .on.ok{background:#0B7360;box-shadow:0 10px 24px -8px rgba(11,115,96,.55)}
+.j-sb .on.x{background:#6B5A60;box-shadow:0 10px 24px -10px rgba(60,40,48,.6)}
+.j-sb small{font-size:12.9px;font-weight:500;line-height:1.35;color:inherit;opacity:.9}
+.plain+.j-w .j-sb{margin-top:0}
+@media (max-width:1000px) {
+  .j-ch .j-b{left:calc(50% + var(--b)/2 - var(--b)*(var(--j) + .5)/var(--m) - 7.639%)}
+  .j-sb{grid-template-columns:repeat(var(--m),minmax(0,1fr))}
+  .j-sb button:nth-child(n+4)::before,.j-sb button:nth-child(3n+1)::before{display:none}
+}
+.grave+.j-w .j-sb{margin-top:-22px}
 
 
 .card{border-color:transparent}
@@ -2362,6 +2391,10 @@ dl{font-size:14.4px;gap:6px 14px}
   .j-ch.grave .j-hi>.j-p{--p:76px}
   .j-pins{height:auto!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:-22px}
   .j-pins.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .j-ch{--b:calc(100cqw - 42px)}
+  .j-sb{gap:5px;margin-top:-24px;padding:5px;border-radius:18px}
+  .j-sb button{min-height:56px;padding:5px 6px;border-radius:14px;font-size:13.2px;line-height:1.36;background:var(--soft)}
+  .j-sb button::before{display:none}
   .j-pins::before{display:none}
   .j-pins .j-pin {
     position:static; transform:none; flex-direction:column; gap:2px; min-height:58px; padding:6px 4px; white-space:normal; text-align:center;
@@ -2530,13 +2563,31 @@ dl{font-size:14.4px;gap:6px 14px}
 
 .j-rq{border-top:1px solid var(--line);min-height:68px}
 .j-rq .i{color:var(--ink3,var(--dim));flex:none}
-.j-rc{display:flex;align-items:center;gap:16px;padding:15px 22px;margin-bottom:18px}
-.j-rc>.j-p{--p:56px;margin:-4px}
-.j-rc b{display:block;font-size:16.5px;line-height:1.55}
-.j-rc .btn{flex:none}
-.j-rc.on{padding-block:9px}
-.j-rc.on>.j-p{--p:40px}
-.j-rc.on b{font-size:15px}
+.j-rc{display:flex;align-items:center;gap:12px 20px;padding:11px 22px 13px}
+.j-rc>.j-p{--p:64px;margin:-6px -6px -6px -4px}
+.j-rc>.btn{flex:none}
+.j-rt{flex:1 1 170px;min-width:0}
+.j-rt b{display:block;font-size:17px;line-height:1.5}
+.j-rt span{display:flex;gap:6px;font-size:14px;line-height:1.5;color:var(--ink2)}
+.j-rt .i{width:17px;height:17px;flex:none;margin-top:2px}
+.j-rt .due{color:var(--hold);font-weight:600}
+.j-rt .ok{color:var(--done);font-weight:600}
+
+.j-rb {
+  grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:14px; padding:14px; border-radius:18px;
+  background:var(--soft)
+}
+.j-rb .j-rk{flex-flow:column nowrap;gap:11px;justify-content:center}
+.j-rb .j-rk .f{flex:none}
+.j-rm {
+  display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:15px; background:var(--card);
+  box-shadow:inset 0 0 0 1.5px var(--line2); cursor:pointer
+}
+.j-rm.on{box-shadow:inset 0 0 0 1.5px var(--done)}
+.j-rm .j-p{--p:54px;margin:-4px}
+.j-rm b{display:block;font-size:15.4px;line-height:1.5}
+.j-rm small{display:block;font-size:13px;line-height:1.6;color:var(--ink2)}
+.j-ty small{display:block;font-size:12.8px;font-weight:500;line-height:1.45;color:var(--ink2)}
 .j-rl .btn{pointer-events:none}
 .j-trip .li.j-rl{flex-wrap:nowrap}
 .j-trip .li.j-rl>.grow{flex:1 1 0}
@@ -2544,6 +2595,22 @@ dl{font-size:14.4px;gap:6px 14px}
 .j-rk .f>label{display:block;margin-bottom:8px}
 .j-rk .seg button{height:42px;padding:0 17px;border:1px solid var(--line2);box-shadow:none}
 .j-rk .seg button.on{border-color:transparent}
+.j-rc .j-rk{gap:10px 22px;flex-wrap:nowrap}
+.j-rc .j-rk .f>label{margin-bottom:4px;font-size:13.2px;line-height:1.45}
+.j-rc .j-rk .seg{flex-wrap:nowrap}
+.j-rc .j-rk .seg button{height:40px;padding:0 15px}
+
+@media (max-width:1330px) {
+  .j-rc{flex-wrap:wrap}
+  .j-rc .j-rk{order:3;flex:1 1 100%;gap:10px 30px}
+  .j-rc .j-rk .f{display:flex;align-items:center;gap:11px}
+  .j-rc .j-rk .f>label{margin:0}
+}
+@media (max-width:860px),(max-height:500px) and (pointer:coarse) {
+  .j-rc .j-rk{flex-wrap:wrap}
+  .j-rc .j-rk .f{display:block}
+  .j-rc .j-rk .f>label{margin-bottom:6px}
+}
 .j-re{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:28px;align-items:start}
 .j-re .f>label{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
 .j-re textarea{line-height:1.8}
@@ -2558,11 +2625,9 @@ dl{font-size:14.4px;gap:6px 14px}
   .j-rk .f{flex:1 1 100%}
   .j-rk .seg{display:grid;grid-template-columns:1fr 1fr}
   .j-rk .seg button{height:46px;justify-content:center}
-  .j-rc{flex-wrap:wrap;gap:12px 14px;padding:14px 16px;margin-bottom:14px}
-  .j-rc>.grow{flex:1 1 calc(100% - 84px)}
-  .j-rc>.btn{flex:1 1 100%;height:46px;justify-content:center}
-  .j-rc.on{padding-block:12px}
-  .j-rc.on>.grow{flex:1 1 calc(100% - 68px)}
+  .j-rc{gap:12px 14px;padding:14px 16px}
+  .j-rc>.btn{flex:1 1 100%;order:4;height:46px;justify-content:center}
+  .j-rb{grid-template-columns:minmax(0,1fr);padding:12px}
 }
 @media (max-width:560px) {
   .dlg .j-no{display:none}
@@ -2874,7 +2939,7 @@ const WIN = /Windows/.test(navigator.userAgent),
 
 const WEB = /^https?:$/.test(location.protocol),
   HOMEAPP = navigator.standalone === true || matchMedia('(display-mode:standalone)').matches,
-  BUILD = '20261231.0645',
+  BUILD = '20261231.1540',
   NAME = NEUTRAL ? 'السجل' : 'سجل المواطنين';
 
 class Raw { constructor(s) { this.s = s } toString() { return this.s } }
@@ -3727,6 +3792,7 @@ const hay = {
         bookName(c.book),
         dmy(c.date),
         ...(c.types || []),
+        ...reqSub(c),
         ...(c.lawyer || []),
         ...(c.mgr || []),
         ...notesOf(c.id).map(n => n.text),
@@ -4000,7 +4066,7 @@ const homesBy = (q, loose) => {
 
 const WDEF = {
   stay: [1, 60], pass: [0, 180], visit: [0, 90], doc: [0, 30], day: [1], rate: [1], stale: [1], calls: [1], ppass: [1],
-  offer: [1], copy: [1]
+  offer: [1], copy: [1], req: [1]
 };
 
 const warnSet = k => (conf('warn') || {})[k] || {}, warnDef = k => WDEF[k] || WDEF.doc;
@@ -4097,6 +4163,16 @@ const AL = {
 
 const isOpen = c => ['open', 'new'].includes(statusClass(c.status)),
   openCases = () => cached('openc', () => live('case').filter(isOpen));
+
+const isResi = t => fold(t).includes('اقام'),
+  reqSub = c => (c.types || []).some(isResi) ? [c.rqk, c.rqw].filter(Boolean) : [],
+  tyOf = c => {
+    const T = c.types || [], X = reqSub(c), i = X.length ? T.findIndex(isResi) : -1;
+    return T.map((t, k) => {
+      const Y = k === i ? X.filter(x => !fold(t).includes(fold(x))) : [];
+      return Y.length ? `${t} (${Y.join('، ')})` : t
+    }).join('، ')
+  };
 
 const appts = () => cached('appts', () => {
   const L = [],
@@ -4316,6 +4392,7 @@ const FIELD = {
   nat: 'الجنسية', dob: 'تاريخ الميلاد', sex: 'الجنس', ppno: 'رقم الجواز', ppissue: 'تاريخ إصدار الجواز',
   ppexp: 'تاريخ انتهاء الجواز', trid: 'رقم الهوية التركي', phone: 'رقم الهاتف', email: 'البريد الإلكتروني',
   addr: 'العنوان', note: 'ملاحظة', person: 'المواطن', book: 'الشهر', num: 'الرقم', date: 'التاريخ', types: 'نوع الطلب',
+  rqk: 'طلب الإقامة', rqw: 'سبب الإقامة',
   text: 'تفاصيل المعاملة', lawyer: 'مكتب المحاماة', specialist: 'الأخصائي المشرف', diplomat: 'الدبلوماسي المختص',
   status: 'وضع المعاملة', mgr: 'ملاحظات مسؤول القسم', mgrt: 'ملاحظات إضافية', url: 'الرابط', body: 'نص الصفحة',
   rate: 'التقييم', rateNote: 'ملاحظة التقييم', sentAt: 'إرسال طلب التقييم', doneAt: 'تاريخ الإنجاز', kind: 'النوع',
@@ -13106,7 +13183,7 @@ const PICKS = { sex: ['ذكر', 'أنثى'] },
     PICKS[k] ||
       (
         k === 'status'
-          ? options('status')
+          ? stPick()
           : k === 'province'
           ? PROV
           : ['stayKind', 'homeKind', 'orgKind', 'relKind', 'law', 'endWhy', 'noPassWhy', 'why', 'docType'].includes(k)
@@ -13386,8 +13463,8 @@ Wa.compose = ({
   list, text = '', title = 'رسالة واتساب', sub = '', then, save = 'سُجّل الإرسال', texts, top = '', wire, copied,
   wide = 560
 }) => {
-  const L = list.filter(p => p.ok);
-  if (!L.length && !copied) return void toast(Wa.why(list), { bad: true });
+  const L = list.filter(p => p.ok), any = copied || (texts || []).some(x => x.copied);
+  if (!L.length && !any) return void toast(Wa.why(list), { bad: true });
   let at = 0;
   const d = dialog({
     title,
@@ -13396,7 +13473,9 @@ Wa.compose = ({
       texts
         ? html`<div class="row wrap" style="gap:7px">${
             texts.map((x, i) => html`<button type="button" class="chip pk ${i ? '' : 'on'}" data-tx="${i}">${ic('check')}${x.n}</button>`)
-          }</div>`
+          }</div>${
+            texts.map((x, i) => x.top ? html`<div data-own="${i}" ${i ? raw('hidden') : ''}>${x.top}</div>` : '')
+          }`
         : ''
     }${
       L.length > 1
@@ -13412,18 +13491,25 @@ Wa.compose = ({
               ? 'الرقم المسجل هاتف أرضي، ولا يعمل عليه واتساب.'
               : 'رقم الهاتف المسجل غير مكتمل.'
           } انسخ الرسالة وأرسلها بنفسك.</div></div>`
-    }<div class="f"><textarea data-auto="${copied ? 3000 : ''}" rows="9" aria-label="نص الرسالة">${texts ? texts[0].t : text}</textarea></div><div class="note" data-gap hidden></div><p class="mut sm">${
+    }<div class="f"><textarea data-auto="${any ? 3000 : ''}" rows="9" aria-label="نص الرسالة">${texts ? texts[0].t : text}</textarea></div><div class="note" data-gap hidden></div><p class="mut sm">${
       L.length ? 'راجع النص، ثم افتح واتساب واضغط زر الإرسال هناك.' : 'راجع النص قبل نسخه.'
     }</p></div><div data-two hidden><p style="font-size:15px;line-height:1.9"><b>هل أرسلت الرسالة؟</b><br><span class="mut">يُسجَّل الإرسال بتاريخ اليوم إذا أكدته فقط.${
-      copied ? ' والرسالة منسوخة أيضاً: إذا لم تظهر كاملة في واتساب فالصقها هناك.' : ''
+      any
+        ? html`<span data-cp hidden> والرسالة منسوخة أيضاً: إذا لم تظهر كاملة في واتساب فالصقها هناك.</span>`
+        : ''
     }</span></p></div>`,
-    foot: html`${copied ? html`<button class="btn" data-copy>${ic('copy')}نسخ الرسالة</button>` : ''}<span class="grow"></span><button class="btn g ${copied ? 'j-no' : ''}" data-act="shut" data-no>إلغاء</button>${
+    foot: html`${any ? html`<button class="btn" data-copy>${ic('copy')}نسخ الرسالة</button>` : ''}<span class="grow"></span><button class="btn g ${any ? 'j-no' : ''}" data-act="shut" data-no>إلغاء</button>${
       L.length ? html`<button class="btn wa" data-ok>${ic('wa')}فتح واتساب</button>` : ''
     }`
   });
   d.style.width = `min(${wide}px,calc(100vw - 32px))`;
-  const T = $('textarea', d), ok = $('[data-ok]', d), no = $('[data-no]', d), gap = $('[data-gap]', d);
+  const T = $('textarea', d),
+    ok = $('[data-ok]', d),
+    no = $('[data-no]', d),
+    gap = $('[data-gap]', d),
+    cb = $('[data-copy]', d);
   let cur = 0;
+  const own = k => (texts && texts[cur][k]) || { copied, then, save }[k];
   const tell = () => {
     const G = [...(texts && texts[cur].w ? [texts[cur].w] : []), ...gapsIn(T.value)];
     gap.hidden = !G.length;
@@ -13436,20 +13522,38 @@ Wa.compose = ({
     const n = e.target.closest('[data-num]'), x = e.target.closest('[data-tx]');
     if (n) { at = +n.dataset.num; $$('[data-num]', d).forEach(b => b.classList.toggle('on', b === n)) }
     if (x) {
+      texts[cur].t = T.value;
       cur = +x.dataset.tx;
       T.value = texts[cur].t;
       fit(T);
       tell();
-      $$('[data-tx]', d).forEach(b => b.classList.toggle('on', b === x))
+      $$('[data-tx]', d).forEach(b => b.classList.toggle('on', b === x));
+      for (const o of $$('[data-own]', d)) o.hidden = +o.dataset.own !== cur;
+      if (cb) cb.hidden = !own('copied')
     }
   });
-  const cb = $('[data-copy]', d);
-  if (cb) cb.onclick = () => { copy(T.value.trim(), 'نص الرسالة'); copied() };
-  if (wire) wire(s => { T.value = s; fit(T); tell() }, () => T.value);
+  if (cb) {
+    cb.hidden = !own('copied');
+    cb.onclick = () => { copy(T.value.trim(), 'نص الرسالة'); own('copied')() }
+  }
+  if (wire) wire(s => { T.value = s; fit(T); tell() }, () => T.value, d);
+  (texts || []).forEach((x, i) => {
+    if (x.wire)
+      x.wire(
+        s => { x.t = s; if (cur === i) { T.value = s; fit(T); tell() } },
+        () => cur === i ? T.value : x.t,
+        $(`[data-own="${i}"]`, d)
+      )
+  });
   let asked = false;
   if (ok)
     ok.onclick = async () => {
-      if (asked) { d.shut(true); then && then(texts && texts[cur]); if (then) toast(save, { icon: 'check' }); return }
+      const then1 = own('then');
+      if (asked) {
+        d.shut(true);
+        if (then1) { then1(texts && texts[cur]); toast(own('save'), { icon: 'check' }) }
+        return
+      }
       const s = T.value.trim(), G = tell();
       if (G.length &&
           !await ask(
@@ -13457,9 +13561,13 @@ Wa.compose = ({
             html`${G.map(x => html`<span style="display:block">${x}</span>`)}`,
             { ok: 'فتحها كما هي', no: 'مراجعة النص', icon: 'wa' }
           )) return T.focus();
-      if (cb) { await navigator.clipboard.writeText(s).catch(() => { }); cb.hidden = true }
+      if (own('copied')) {
+        await navigator.clipboard.writeText(s).catch(() => { });
+        cb.hidden = true;
+        $('[data-cp]', d).hidden = false
+      }
       await Wa.open(L[at].n, s);
-      if (!then) return d.shut(true);
+      if (!then1) return d.shut(true);
       asked = true;
       $('[data-one]', d).hidden = true;
       $('[data-two]', d).hidden = false;
@@ -14016,22 +14124,20 @@ const figOf = p => {
 
 const stations = () => cached('stn', () => {
   const L = conf('status'), f = c => L.filter(x => x.c === c).map(x => x.n), [a, b] = f('open'), d = f('done');
-  return [[f('new')[0], 0], [a, 1], [b, 2], [d.find(x => !/من قبل المواطن/.test(x)) || d[0], 3]].filter(x => x[0]).map(
+  return [[a || f('new')[0], 1], [b, 2], [d.find(x => !/من قبل المواطن/.test(x)) || d[0], 3]].filter(x => x[0]).map(
     ([n, at]) => ({ n, at })
   )
 });
 
 const atOf = s => {
   const k = statusClass(s);
-  if (k === 'new') return 0;
+  if (k === 'new') return 1;
   if (k === 'done') return /من قبل المواطن/.test(s || '') ? -1 : 3;
   if (k !== 'open') return -1;
   return conf('status').filter(x => x.c === 'open').findIndex(x => x.n === s) > 0 && stations().some(x => x.at === 2)
     ? 2
     : 1
 };
-
-const isHalt = c => atOf(c.status) < 0;
 
 const stLog = () => cached('stlog', () => {
   const M = new Map;
@@ -14045,41 +14151,20 @@ const stLog = () => cached('stlog', () => {
 });
 
 const tripOf = c => {
-  const seen = new Map([[0, c.date || '']]),
-    halt = isHalt(c),
-    day = o => o.m === 'import' ? '' : isoOf(new Date(o.t / 1000));
-  let at = 0, off = '';
-  for (const o of stLog().get(c.id) || []) {
-    const n = atOf(o.f.status);
-    if (n < 0) { off = day(o); continue }
-    for (const x of [...seen.keys()]) if (x > n) seen.delete(x);
-    if (!seen.has(n)) seen.set(n, day(o));
-    at = n
-  }
-  if (halt) {
-    if (at === 3) at = [...seen.keys()].filter(x => x < 3).pop() || 0;
-    seen.delete(3);
-    if (!at && !seen.has(1) && stations().some(x => x.at === 1)) at = 1
-  } else {
-    at = atOf(c.status);
-    if (at === 3) seen.set(3, c.doneAt || seen.get(3) || ''); else if (!seen.has(at)) seen.set(at, '')
-  }
-  const S = stations(), end = S.length - 1;
+  const S = stations(), n = atOf(c.status), halt = n < 0;
+  let at = halt ? 1 : n;
+  if (halt)
+    for (const o of stLog().get(c.id) || []) { const k = atOf(o.f.status); if (k === 1 || k === 2) at = k }
+  if (S.length && !S.some(s => s.at === at)) at = S[0].at;
   return {
     at,
     halt,
-    P: S.map((s, i) => {
-      const o = !halt && s.at === at;
-      return halt && i === end
-        ? { ...s, k: 'x', t: c.status, d: c.doneAt || off }
-        : {
-            ...s,
-            k: o ? (at === 3 ? 'o ok' : 'o') : seen.has(s.at) && s.at < (halt ? 3 : at) ? 'd' : '',
-            t: o ? c.status || s.n : s.n,
-            d: seen.get(s.at) || ''
-          }
-    })
-  };
+    i: S.findIndex(s => s.at === at),
+    P: S.map(s =>
+      s.at === at
+        ? { ...s, k: halt ? 'x' : at === 3 ? 'o ok' : 'o', t: c.status || 'بلا وضع' }
+        : { ...s, k: '', t: s.n })
+  }
 };
 
 const stTone = s => {
@@ -14099,45 +14184,107 @@ const mini = c => {
   }</span>`
 };
 
-const wayHtml = at =>
+const wayHtml = (i, n, m = n) =>
   NEUTRAL
     ? ''
-    : html`<div class="j-way at${at}" aria-hidden="true">${
-        [0, 1, 2, 3].map(i => html`<i class="j-b j-b${i} ${i === at ? 'on' : ''}"></i>`)
+    : html`<div class="j-way" aria-hidden="true">${
+        i < 0 ? '' : html`<i class="j-b" style="--i:${i % n};--n:${n};--j:${i % m};--m:${m}"></i>`
       }</div>`;
 
-const pinsHtml = c => {
-  const T = tripOf(c), no = Team.fixed('case', c, 'status');
-  return html`<div class="j-pins n${T.P.length}" data-k="pins" role="group" aria-label="وضع المعاملة">${
-    T.P.map(s => {
-      const cur = /[ox]/.test(s.k), when = s.k[0] === 'o' && s.at < 3 ? 'الآن' : shortDay(s.d);
-      return html`<button class="j-pin a${s.at} ${s.k}" data-act="${cur ? 'status' : 'station'}" data-id="${c.id}" data-n="${s.n}" ${no ? raw('disabled') : ''} ${cur ? raw('aria-current="step"') : ''} title="${
-        no ? '' : cur ? 'تغيير وضع المعاملة' : `تغيير الوضع إلى «${s.n}»`
-      }">${/d|ok/.test(s.k) ? ic('check') : s.k === 'x' ? raw('<i class="j-hs"></i>') : ''}<span>${s.t}</span>${when ? html`<small>${when}</small>` : ''}</button>`
+const stPick = now => {
+    const L = options('status');
+    return conf('status').some(x => x.c === 'open') ? L.filter(n => statusClass(n) !== 'new' || n === now) : L
+  },
+  stCells = c => {
+    const M = new Set(stPick(c.status)), L = conf('status').map(x => x.n).filter(n => M.has(n));
+    return uniq([...L, c.status].filter(Boolean))
+  },
+  stCols = n => n > 7 ? Math.ceil(n / 2) : n,
+  stSmall = n => n === 4 || n < 3 ? 2 : 3,
+  stSpot = c => { const S = stCells(c); return [S.indexOf(c.status), stCols(S.length), stSmall(S.length)] };
+
+const startSt = () => {
+  const L = conf('status');
+  return (
+    L.find(x => x.n === 'لا يزال تحت المتابعة' && x.c === 'open') || L.find(x => x.c === 'open') || L[0] || { n: '' }
+  ).n
+};
+
+const stSince = c => {
+  if (isDone(c)) return c.doneAt || '';
+  const L = stLog().get(c.id) || [];
+  let k = L.length;
+  while (k && L[k - 1].f.status === c.status) k--;
+  const o = L[k];
+  return !o || o.m === 'import' ? '' : 'person' in o.f ? c.date || '' : isoOf(new Date(o.t / 1000))
+};
+
+const stBar = c => {
+  const S = stCells(c), no = Team.fixed('case', c, 'status'), d = stSince(c), k = d && left(d);
+  return html`<div class="j-sb" style="--n:${stCols(S.length)};--m:${stSmall(S.length)}" data-k="pins" role="radiogroup" aria-label="وضع المعاملة">${
+    S.map(n => {
+      const on = n === c.status, a = atOf(n);
+      return html`<button type="button" role="radio" aria-checked="${String(on)}" class="${
+        on ? 'on' + (a < 0 ? ' x' : a === 3 ? ' ok' : '') : ''
+      }" ${
+        on || no
+          ? raw(no && !on ? 'disabled' : '')
+          : raw(`data-act="station" data-id="${esc(c.id)}" data-n="${esc(n)}" title="نقل المعاملة إلى «${esc(n)}»"`)
+      }><span>${n}</span>${
+        on && d
+          ? html`<small>${isDone(c) ? '' : 'منذ '}${k === 0 ? 'اليوم' : k === -1 ? 'أمس' : shortDay(d)}</small>`
+          : ''
+      }</button>`
     })
-  }</div>`;
+  }</div>`
 };
 
 const fourHtml = c => {
   const T = tripOf(c);
-  return html`<div class="j-four n${T.P.length}">${T.P.map(s => html`<span class="${s.k}">${s.t}</span>`)}</div>`
+  return html`<div class="j-four" style="--n:${T.P.length}">${T.P.map(s => html`<span class="${s.k}">${s.t}</span>`)}</div>`
 };
 
-const tripCard = (c, more, k) => html`<section class="card j-trip" data-k="${k || 'tr' + c.id}"><button class="j-th" data-act="case" data-id="${c.id}"><span class="j-tt">${px(typePic(c))}<b>معاملة ${(c.types || []).join('، ') || 'مفتوحة'}</b>${c.urg ? urgTag : ''}${secTag('case', c)}<span class="st ${stTone(c.status)}"><span>${c.status || 'بلا وضع'}</span></span></span><span class="mut sm">${lastStep(c)}${
+const tripAt = c => { const T = tripOf(c); return [T.i, T.P.length || 1] };
+
+const tripCard = (c, more, k) => html`<section class="card j-trip" data-k="${k || 'tr' + c.id}"><button class="j-th" data-act="case" data-id="${c.id}"><span class="j-tt">${px(typePic(c))}<b>معاملة ${tyOf(c) || 'مفتوحة'}</b>${c.urg ? urgTag : ''}${secTag('case', c)}<span class="st ${stTone(c.status)}"><span>${c.status || 'بلا وضع'}</span></span></span><span class="mut sm">${lastStep(c)}${
   c.resp && crew().length > 1 ? `، المسؤول: ${whoName(c.resp)}` : ''
 }</span></button>${
   grave(c) || NEUTRAL
     ? ''
-    : html`<button class="j-tw" data-act="case" data-id="${c.id}" tabindex="-1" aria-hidden="true">${wayHtml(tripOf(c).at)}</button>`
+    : html`<button class="j-tw" data-act="case" data-id="${c.id}" tabindex="-1" aria-hidden="true">${wayHtml(...tripAt(c))}</button>`
 }${fourHtml(c)}${more || ''}</section>`;
 
-Act.station = async t => {
+Act.station = t => {
   const c = get('case', t.dataset.id), n = t.dataset.n;
   if (!c || c.status === n) return;
   if (Team.fixed('case', c, 'status')) return Team.no();
-  if (statusClass(n) === 'done' || isDone(c)) return setStatus(c.id, n);
-  if (await ask('تغيير وضع المعاملة؟', `من «${c.status || 'بلا وضع'}» إلى «${n}».`, { ok: 'تغيير الوضع' }))
-    setStatus(c.id, n);
+  setStatus(c.id, n)
+};
+
+const unbegun = () => Team.user ? [] : live('case').filter(c => c.status && statusClass(c.status) === 'new');
+
+const startRow = () => {
+  const L = unbegun(), to = startSt();
+  return !L.length || statusClass(to) !== 'open'
+    ? []
+    : [
+        html`<div class="li" data-k="nbg">${px('cases', 'j-li')}<div class="grow"><div class="b">${count(L.length, 'معاملة')} وضعها «${L[0].status}»</div><div class="mut sm">كل معاملة مسجلة بدأت متابعتها.</div></div><button class="btn s" data-act="startAll">تغيير الوضع</button></div>`
+      ]
+};
+
+Act.startAll = async () => {
+  const L = unbegun().map(c => [c.id, c.status]), to = startSt();
+  if (!L.length ||
+      !await ask(
+        'تغيير وضع المعاملات؟',
+        html`سيصبح وضع <b>${count(L.length, 'معاملة')}</b>: <b>${to}</b>. لا يتغيّر فيها شيء آخر.`,
+        { ok: 'تغيير', icon: 'check' }
+      )) return;
+  const x = tx(w => L.forEach(([i]) => w('case', i, { status: to })), 'fix');
+  if (x.n)
+    toast(`تغيّر وضع ${count(L.length, 'معاملة')}`, {
+      undo: () => tx(w => L.forEach(([i, s]) => w('case', i, { status: s })), 'fix')
+    })
 };
 
 const SIDEW = matchMedia('(min-width:1180px)'), wideSide = () => SIDEW.matches && !slim();
@@ -14175,7 +14322,7 @@ const peopleRow = (p, w, on) => {
     : no
     ? [p.temp ? `ملف مؤقت: ${p.temp}` : 'الجواز غير مرفق', html`<span class="st hold na"><span>ناقص</span></span>`]
     : c
-    ? [`${(c.types || []).join('، ') || 'معاملة'}، ${c.status || 'بلا وضع'}`, mini(c)]
+    ? [`${tyOf(c) || 'معاملة'}، ${c.status || 'بلا وضع'}`, mini(c)]
     : p.gone
     ? [`${isWoman(p) ? 'غادرت' : 'غادر'} تركيا نهائياً`, '']
     : [C.length ? `${count(C.length, 'معاملة')}، لا شيء مفتوح` : 'لا معاملات بعد', ''];
@@ -14211,7 +14358,7 @@ const stayFact = p => {
 const lastOf = (id, n) => {
   const L = [];
   for (const c of casesOf(id)) {
-    const ty = (c.types || []).join('، ');
+    const ty = tyOf(c);
     for (const x of notesOf(c.id).slice(0, n))
       if (x.text) L.push([noteAt(x), x.id, c.id, x.text.trim().split('\n')[0], x.date]);
     for (const o of stLog().get(c.id) || [])
@@ -14278,12 +14425,12 @@ const paneHtml = p => {
   }${fact('الإقامة التركية', ...stayFact(p))}${fact('الهاتف', ph.length ? tel(ph.slice(0, 2)) : '')}</div>
   ${
     c
-      ? html`<div class="j-pw ${grave(c) || NEUTRAL ? 'no' : ''}"><button class="j-th" data-act="case" data-id="${c.id}"><span class="j-tt">${px(typePic(c))}<b>معاملة ${(c.types || []).join('، ') || 'مفتوحة'}</b>${c.urg ? urgTag : ''}${secTag('case', c)}<span class="st ${stTone(c.status)}"><span>${c.status || 'بلا وضع'}</span></span>${
+      ? html`<div class="j-pw ${grave(c) || NEUTRAL ? 'no' : ''}"><button class="j-th" data-act="case" data-id="${c.id}"><span class="j-tt">${px(typePic(c))}<b>معاملة ${tyOf(c) || 'مفتوحة'}</b>${c.urg ? urgTag : ''}${secTag('case', c)}<span class="st ${stTone(c.status)}"><span>${c.status || 'بلا وضع'}</span></span>${
           O.length > 1 ? html`<span class="mut sm">وله ${count(O.length - 1, 'معاملة')} أخرى مفتوحة</span>` : ''
         }</span><span class="mut sm cut">${lastStep(c)}</span></button>${
           grave(c) || NEUTRAL
             ? ''
-            : html`<button class="j-tw" data-act="case" data-id="${c.id}" tabindex="-1" aria-hidden="true">${wayHtml(tripOf(c).at)}</button>`
+            : html`<button class="j-tw" data-act="case" data-id="${c.id}" tabindex="-1" aria-hidden="true">${wayHtml(...tripAt(c))}</button>`
         }${fourHtml(c)}</div>`
       : html`<div class="j-pw no">${
           C.length
@@ -14797,7 +14944,7 @@ const fileCard = (f, g) => {
   }</span></div><button class="ib s" data-act="fileMenu" data-id="${f.id}" aria-label="خيارات">${ic('more')}</button></div>`
 };
 
-const caseRow = c => html`<button class="li cr" data-k="${c.id}" data-act="case" data-id="${c.id}">${px(typePic(c), 'j-li')}<span class="grow"><span class="b">${(c.types || []).join('، ') || 'بلا نوع'}${c.urg && isOpen(c) ? urgTag : ''}${secTag('case', c)}</span><span class="mut sm c2">${lt(c.text || c.note || 'بلا تفاصيل')}</span></span><span class="j-when"><b>${dmy(c.date) || bookName(c.book)}</b>${
+const caseRow = c => html`<button class="li cr" data-k="${c.id}" data-act="case" data-id="${c.id}">${px(typePic(c), 'j-li')}<span class="grow"><span class="b">${tyOf(c) || 'بلا نوع'}${c.urg && isOpen(c) ? urgTag : ''}${secTag('case', c)}</span><span class="mut sm c2">${lt(c.text || c.note || 'بلا تفاصيل')}</span></span><span class="j-when"><b>${dmy(c.date) || bookName(c.book)}</b>${
   refOf(c) ? html`<bdi dir="ltr">${refOf(c)}</bdi>` : ''
 }</span>${stChip(c.status)}</button>`;
 
@@ -14956,7 +15103,19 @@ const yearBooks = () => cached('ybooks', () => {
 });
 
 const withLaw = c => offices(c).length > 0 || lawIx(lawOf(c)) === 2,
-  PSEUDO = { '~open': 'قيد المتابعة', '~none': 'بلا وضع', '~law': 'لدى المحامين' };
+  PSEUDO = {
+    '~open': 'قيد المتابعة',
+    '~none': 'بلا وضع',
+    '~law': 'لدى المحامين',
+    '~rq1': 'إقامة: تقديم لأول مرة',
+    '~rq2': 'إقامة: تجديد',
+    '~rq0': 'إقامة: لم تُرسل رسالتها'
+  },
+  RQF = {
+    '~rq1': c => reqSub(c).includes(REQ.kind.first),
+    '~rq2': c => reqSub(c).includes(REQ.kind.renew),
+    '~rq0': c => reqDue(c)
+  };
 
 const SCOPE = {
   '~open': ['folder', 'قيد المتابعة', () => openCases()],
@@ -14964,7 +15123,8 @@ const SCOPE = {
   '~free': ['users', 'بلا مسؤول', () => noResp()],
   '~urg': ['warn', 'العاجل', () => urgent()],
   '~late': ['clock', 'المتأخرة', () => lateCases()],
-  '~stale': ['history', 'بلا تحديث منذ أسبوعين', () => stale()]
+  '~stale': ['history', 'بلا تحديث منذ أسبوعين', () => stale()],
+  '~req': ['wa', 'رسائل إقامة لم تُرسل', () => reqTodo()]
 };
 
 const scopeOf = b =>
@@ -15013,7 +15173,7 @@ const casesList = book => {
   }
   if (U.st) L = L.filter(c => U.st === '~open' ? isOpen(c) : U.st === '~none' ? !c.status : c.status === U.st);
   if (U.lw) L = L.filter(c => U.lw === '~law' ? withLaw(c) : (c.lawyer || []).includes(U.lw) || lawOf(c) === U.lw);
-  if (U.ty) L = L.filter(c => (c.types || []).includes(U.ty));
+  if (U.ty) L = L.filter(RQF[U.ty] || (c => (c.types || []).includes(U.ty)));
   if (U.sp) L = L.filter(c => c.specialist === U.sp);
   return L.slice().sort(
     ['~late', '~stale'].includes(book) ? by(lastTouch) : S ? (a, b) => !!b.urg - !!a.urg || caseOrder(a, b) : caseOrder
@@ -15047,7 +15207,7 @@ const urgCard = (n = 4) => {
         L.slice(0, n).map(c => html`<button class="j-ui" data-k="u${c.id}" data-act="case" data-id="${c.id}" title="${
           [
             nameOf(c.person),
-            (c.types || []).join('، '),
+            tyOf(c),
             c.status,
             c.resp && crew().length > 1 ? 'المسؤول: ' + whoName(c.resp) : ''
           ].filter(Boolean).join('، ')
@@ -15058,7 +15218,7 @@ const urgCard = (n = 4) => {
                   ? html`، <span class="${left(c.nextDate) < 0 ? 'oldt' : ''}">${until(c.nextDate)}</span>`
                   : ''
               }`
-            : (c.types || []).join('، ') || c.status
+            : tyOf(c) || c.status
         }</span></span></button>`)
       }</span></section>`
     : ''
@@ -15088,6 +15248,7 @@ Pages.cases = book => {
       ...(team ? ['~me', '~free'] : []),
       '~urg',
       '~late',
+      ...(book === '~req' || reqTodo().length ? ['~req'] : []),
       ...(book === '~stale' || /^~(r|rep):/.test(book) ? [book] : [])
     ];
   const fl = (k, v, t) => html`<button class="fl ${v ? 'on' : ''}" data-act="caseFilter" data-n="${k}"><span class="cut">${v ? PSEUDO[v] || v : t}</span>${ic(v ? 'x' : 'down')}</button>`,
@@ -15155,12 +15316,14 @@ Pages.cases = book => {
                     '~free': 'لكل معاملة مسؤول',
                     '~urg': 'لا توجد معاملات عاجلة',
                     '~late': 'لا توجد معاملات متأخرة',
-                    '~stale': 'كل المعاملات محدّثة'
+                    '~stale': 'كل المعاملات محدّثة',
+                    '~req': 'لا رسائل تنتظر الإرسال'
                   }[book] || 'لا توجد معاملات مفتوحة',
                   {
                     '~me': 'كل معاملة تفتحها تُسند إليك، ويمكن تغيير المسؤول عنها من صفحتها.',
                     '~free': 'تظهر هنا المعاملات المفتوحة التي لم يُحدد لها مسؤول.',
-                    '~urg': 'ضع علامة «عاجل» من صفحة المعاملة، فتظهر هنا وفي أعلى الصفحة الرئيسية.'
+                    '~urg': 'ضع علامة «عاجل» من صفحة المعاملة، فتظهر هنا وفي أعلى الصفحة الرئيسية.',
+                    '~req': 'تظهر هنا معاملات الإقامة التي لم تُرسل رسالة أوراقها المطلوبة بعد.'
                   }[book] || 'تظهر هنا المعاملات التي ما زالت مفتوحة.'
                 )
               : empty(
@@ -15184,7 +15347,9 @@ Pages.cases = book => {
                 refOf(c) ? html`<bdi class="b" dir="ltr">${mark(refOf(c), w)}</bdi>` : ''
               }<div class="dim xs">${mark(dmy(c.date) || bookName(c.book), w)}</div>${
                 (all || S || yr || span) && c.date ? html`<div class="dim xs">${bookName(c.book)}</div>` : ''
-              }</td><td class="cB"><div class="row">${avatar(p)}<div class="grow"><div class="b">${mark(p.name || 'بدون اسم', w)} ${c.urg && isOpen(c) ? urgTag : ''} ${secTag('case', c)}</div><div class="dim xs cut" style="max-width:clamp(150px,20cqw,300px)">${caseSub(c, p, w)}</div></div></div></td><td class="cC"><div class="j-ty">${px(typePic(c))}<span>${(c.types || []).join('، ') || 'بلا نوع'}</span></div></td><td class="cD">${stChip(c.status, c.id)}</td><td class="cE">${
+              }</td><td class="cB"><div class="row">${avatar(p)}<div class="grow"><div class="b">${mark(p.name || 'بدون اسم', w)} ${c.urg && isOpen(c) ? urgTag : ''} ${secTag('case', c)}</div><div class="dim xs cut" style="max-width:clamp(150px,20cqw,300px)">${caseSub(c, p, w)}</div></div></div></td><td class="cC"><div class="j-ty">${px(typePic(c))}<span>${(c.types || []).join('، ') || 'بلا نوع'}${
+                reqSub(c).length ? html`<small>${mark(reqSub(c).join('، '), w)}</small>` : ''
+              }</span></div></td><td class="cD">${stChip(c.status, c.id)}</td><td class="cE">${
                 phones(c.phone).length || personPhones(p).length
                   ? tel(phones(c.phone).length ? phones(c.phone).slice(0, 1) : personPhones(p).slice(0, 1))
                   : ''
@@ -15200,7 +15365,8 @@ Pages.cases = book => {
 };
 
 const board = (L, w) => {
-  const g = group(L, c => c.status || ''), S = uniq([...conf('status').map(s => s.n), ...g.keys()]);
+  const g = group(L, c => c.status || ''),
+    S = uniq([...conf('status').map(s => s.n).filter(n => statusClass(n) !== 'new'), ...g.keys()]);
   return html`<div class="bd">${
     S.map(s => {
       const x = g.get(s) || [];
@@ -15213,7 +15379,7 @@ const board = (L, w) => {
                   : lt(c.text || c.note || c.next)
               }</span>`
             : ''
-        }<span class="j-ty">${px(typePic(c))}<span>${(c.types || []).join('، ') || 'بلا نوع'}</span><span class="dim xs end nw">${
+        }<span class="j-ty">${px(typePic(c))}<span>${tyOf(c) || 'بلا نوع'}</span><span class="dim xs end nw">${
           refOf(c) ? html`<bdi dir="ltr">${refOf(c)}</bdi>` : dmy(c.date)
         }</span></span></button>`)
       }${x.length > 40 ? html`<div class="mut sm center">وغيرها ${num(x.length - 40)}</div>` : ''}</div>`
@@ -15689,9 +15855,9 @@ function newPerson(files, pre = {}, after) {
   <details class="grp" data-g="stay"><summary class="gh" style="cursor:pointer;margin:0">${ic('card')}الإقامة التركية<span class="mut sm end" style="font-weight:400">اختياري</span></summary><div class="fg" style="margin-top:13px">${fields(STAYF)}</div></details><details class="grp" data-g="deed"><summary class="gh" style="cursor:pointer;margin:0">${ic('house')}العقار في تركيا<span class="mut sm end" style="font-weight:400">اختياري</span></summary><div class="fg" style="margin-top:13px">${fields(HOMEF)}</div></details>
   <details class="grp" data-g="case"><summary class="gh" style="cursor:pointer;margin:0">${ic('folder')}معاملة جديدة لهذا المواطن<span class="mut sm end" style="font-weight:400">اختياري</span></summary><div class="fg" style="margin-top:13px">${
       field('c_types', 'نوع الطلب', [], { type: 'tags', list: 'types' })
-    }${field('c_status', 'وضع المعاملة', 'لم يتم البدء', { type: 'pick', list: 'status', free: false })}${
+    }${field('c_status', 'وضع المعاملة', startSt(), { type: 'pick', list: 'status', free: false })}${
       field('c_text', 'تفاصيل المعاملة', '', { type: 'area', full: true })
-    }</div><div style="margin-top:14px">${reqHint}</div><div class="note i1" data-hsh hidden style="margin-top:14px">${ic('lock')}<div>${autoSay()}</div></div><div style="margin-top:14px">${swRow('c_urg', false, 'عاجل')}</div>${
+    }</div><div style="margin-top:14px">${reqBox()}</div><div class="note i1" data-hsh hidden style="margin-top:14px">${ic('lock')}<div>${autoSay()}</div></div><div style="margin-top:14px">${swRow('c_urg', false, 'عاجل')}</div>${
       !Team.user || mayHush()
         ? html`<div style="margin-top:14px">${
             swRow('c_hush', false, 'المعاملة سرية', 'تُخفى هذه المعاملة وحدها، ويبقى ملف المواطن ظاهراً.')
@@ -15707,7 +15873,7 @@ function newPerson(files, pre = {}, after) {
     )
   });
   const save = $('[data-save]', d), why = $('[data-why]', d), notes = $('[data-notes]', d), whoBox = $('[data-who]', d);
-  const S = docBox(d, ['passport', 'stay', 'deed'], { change: () => check() });
+  const rq = reqForm(d), S = docBox(d, ['passport', 'stay', 'deed'], { change: () => check() });
   let same = null, temp = false, odd = [], both = false;
   const not = new Set, yes = new Set, later2 = [];
   const two = () => {
@@ -15777,7 +15943,10 @@ function newPerson(files, pre = {}, after) {
     if (whoBox._h !== ih) { whoBox._h = ih; whoBox.innerHTML = ih }
     if (same && !S.known) { S.known = 1; $('[data-g="case"]', d).open = true }
     $('[data-hsh]', d).hidden = (same && same.sec) || !autoType(v.c_types);
-    $('[data-rqh]', d).hidden = !!(same && same.gone) || !reqAsk(v.c_types, v.c_status);
+    rq.see(strip2(v, 'c_'), same, {
+      stay: (R || filled(strip2(v, 's_'))) && { kind: v.s_kind },
+      home: !!S.items.deed || filled(strip2(v, 'h_'))
+    });
     const w = S.busy
       ? 'جارٍ قراءة الوثائق'
       : W2
@@ -15867,6 +16036,7 @@ function newPerson(files, pre = {}, after) {
               types: cv.types,
               status: cv.status,
               text: cv.text,
+              ...rq.f(),
               phone: v.phtr || v.phone || (same && (same.phtr || same.phone)) || '',
               resp: Team.me(),
               ...(cv.urg && { urg: 1 }),
@@ -15902,7 +16072,7 @@ function newPerson(files, pre = {}, after) {
           undo: () => { t.undo(); tx(w => ids.forEach(i => w('file', i, { del: 1 }))); if (!same) go('people') }
         });
       if (after) after(o.p); else go('person/' + o.p);
-      if (o.c && !after && !later2.length) reqNew(o.c, shut, told); else told();
+      if (o.c && !after && !later2.length) reqNew(o.c, shut, told, rq.send()); else told();
       if (later2.length) newPerson(later2);
     } catch (e) { save.disabled = false; oops(e) }
   };
@@ -17030,7 +17200,7 @@ const refCell = c => refOf(c) ? html`<bdi dir="ltr">${refOf(c)}</bdi>` : c.num |
 const caseTable = (L, who) => html`<table><thead><tr><th>الرقم</th>${who ? raw('<th>المواطن</th>') : ''}<th>التاريخ</th><th>نوع الطلب</th><th>التفاصيل</th><th>الوضع</th></tr></thead><tbody>${
   L.map(c => html`<tr><td class="nw">${refCell(c)}</td>${
     who ? html`<td>${nameX(personOf(c.person) || { name: nameOf(c.person) })}</td>` : ''
-  }<td class="nw">${dmy(c.date)}</td><td>${(c.types || []).join('، ')}</td><td>${lt(c.text || c.note || '')}${
+  }<td class="nw">${dmy(c.date)}</td><td>${tyOf(c)}</td><td>${lt(c.text || c.note || '')}${
     isOpen(c) && nextTx(c) ? html`<div style="color:#555">الخطوة القادمة: ${nextTx(c)}</div>` : ''
   }</td><td>${c.urg && isOpen(c) ? html`<b>عاجل</b>، ` : ''}${c.status || ''}</td></tr>`)
 }</tbody></table>`;
@@ -17172,7 +17342,7 @@ function printCase(id) {
         ['الرقم الشخصي', ltrs(p.pid)],
         ['التاريخ', dmy(c.date)],
         ['الهاتف', phoneCell(phones(c.phone || allTel(p)))],
-        ['نوع الطلب', (c.types || []).join('، ')],
+        ['نوع الطلب', tyOf(c)],
         ['العقار', homeIn(c) && homeNm(homeIn(c))],
         [
           'الوضع',
@@ -17230,7 +17400,8 @@ function printCase(id) {
 const caseX = () => (conf('fields') || {}).case || [],
   xcols = () => [
     ['رقم المعاملة', 15], ['التاريخ', 12], ['الشهر', 14], ['اسم المواطن', 32], ['الرقم الشخصي', 15], ['نوع الطلب', 20],
-    ['تفاصيل المعاملة', 48], ['الملاحظة', 30], ['وضع المعاملة', 24], ['مكتب المحاماة', 22], ['الأخصائي المشرف', 18],
+    ['طلب الإقامة', 24], ['تفاصيل المعاملة', 48], ['الملاحظة', 30], ['وضع المعاملة', 24], ['مكتب المحاماة', 22],
+    ['الأخصائي المشرف', 18],
     ['الدبلوماسي المختص', 18], ['رقم الهاتف', 20], ['ملاحظات مسؤول القسم', 34], ['تاريخ الإنجاز', 13],
     ['أيام الإنجاز', 11], ['التقييم', 9], ['المسؤول عنها', 18], ['عاجل', 8], ['الخطوة القادمة', 28], ['موعدها', 13],
     ['الساعة', 9], ['وثائق لم تصل', 26], ['الجهة', 26], ['رقم الملف لدى الجهة', 18], ['وضع التوكيل', 18],
@@ -17246,6 +17417,7 @@ const xrow = c => {
     nameX(p),
     p.pid,
     (c.types || []).join('، '),
+    reqSub(c).join('، '),
     c.text,
     c.note,
     c.status,
@@ -17303,7 +17475,7 @@ Act.excelAll = async () => { if (await outPw()) excelAll() };
 
 function statusAll(t, L) {
   chooser(t, {
-    list: options('status'),
+    list: stPick(),
     value: '',
     st: statusClass,
     done: async s => {
@@ -17885,7 +18057,7 @@ const OWNS = new Set('ltEdit ltTry dupes split passTodo readAll excelAll archive
   ' '
 ));
 
-const ADDS = new Set('needAdd needDel lackRun calAdd goneOff newPerson newCase newStay newHome addMenu addPass addDocs addCaseDocs addNote editPerson editStay editHome readPass finish reopen station nextEdit nextDone urg newLetter famAdd renewStay docForm oldPassNew handNew callNew callLink callCase toSale saleNew saleEdit offerNew offerYes offerNo offerFail saleSold saleStop saleRep salePapers saleNext saleNextDone saleStepAdd'.split(
+const ADDS = new Set('reqSet needAdd needDel lackRun calAdd goneOff newPerson newCase newStay newHome addMenu addPass addDocs addCaseDocs addNote editPerson editStay editHome readPass finish reopen station nextEdit nextDone urg newLetter famAdd renewStay docForm oldPassNew handNew callNew callLink callCase toSale saleNew saleEdit offerNew offerYes offerNo offerFail saleSold saleStop saleRep salePapers saleNext saleNextDone saleStepAdd'.split(
     ' '
   )),
   EDITS = new Set('rateSend rateMenu rateMore rateRun stars rateNote'.split(' '));
@@ -18160,9 +18332,9 @@ function fixAsk(e, id, k, v0 = '', o = {}) {
         long
           ? ''
           : field('fv', 'القيمة الصحيحة', LISTY.has(k) ? [].concat(v0 || []) : v0, {
-              type: LISTY.has(k) ? 'tags' : o.type === 'area' ? 'text' : o.type || 'text',
+              type: LISTY.has(k) ? 'tags' : o.type === 'area' ? 'text' : o.type || (PICKS[k] ? 'pick' : 'text'),
               list: o.list || k,
-              free: o.free,
+              free: PICKS[k] ? false : o.free,
               amt: o.amt,
               ltr: o.ltr,
               req: true
@@ -19196,7 +19368,7 @@ const homeCases = h => {
   const L = casesIn(h.id);
   return L.length
     ? html`<div class="j-hc" data-k="hc${h.id}"><span class="mut sm">معاملات هذا العقار <b>${num(L.length)}</b></span>${
-        L.slice(0, 3).map(c => html`<button class="li" data-act="case" data-id="${c.id}">${px(typePic(c), 'j-li')}<span class="grow"><span class="b cut">${(c.types || []).join('، ') || 'معاملة'}</span><span class="mut sm">${
+        L.slice(0, 3).map(c => html`<button class="li" data-act="case" data-id="${c.id}">${px(typePic(c), 'j-li')}<span class="grow"><span class="b cut">${tyOf(c) || 'معاملة'}</span><span class="mut sm">${
           refOf(c) ? html`<bdi dir="ltr">${refOf(c)}</bdi>، ` : ''
         }${dmy(c.date) || bookName(c.book)}</span></span>${stChip(c.status)}</button>`)
       }${
@@ -19214,7 +19386,7 @@ Act.homeAll = t => {
       t,
       casesIn(h.id).map(c => ({
         pic: typePic(c),
-        text: (c.types || []).join('، ') || 'معاملة',
+        text: tyOf(c) || 'معاملة',
         sub: [refOf(c), c.status].filter(Boolean).join('، '),
         act: () => openCase(c.id)
       }))
@@ -19272,9 +19444,9 @@ function newCase(pid, files, pre = {}, after) {
     cls: 'w2',
     title: 'معاملة جديدة',
     body: html`<div class="row" style="margin-bottom:16px;padding:12px 14px;background:var(--soft);border-radius:13px">${avatar(p)}<div class="grow"><div class="b">${p.name}</div><div class="mut sm ltr">${p.pid || ''}</div></div><button class="btn s g" data-chg>تغيير المواطن</button></div>
-  <div class="fg">${field('types', 'نوع الطلب', [], { type: 'tags', list: 'types', full: true, req: true })}<div data-same style="grid-column:1/-1;display:contents"></div><div class="note i1" data-hsh hidden style="grid-column:1/-1">${ic('lock')}<div>${autoSay()}</div></div>${reqHint}${
+  <div class="fg">${field('types', 'نوع الطلب', [], { type: 'tags', list: 'types', full: true, req: true })}<div data-same style="grid-column:1/-1;display:contents"></div><div class="note i1" data-hsh hidden style="grid-column:1/-1">${ic('lock')}<div>${autoSay()}</div></div>${reqBox()}${
       field('text', 'تفاصيل المعاملة', pre.text || '', { type: 'area', full: true, rows: 4, ph: 'ماذا يحتاج المواطن؟' })
-    }${field('status', 'وضع المعاملة', 'لم يتم البدء', { type: 'pick', list: 'status', free: false })}${
+    }${field('status', 'وضع المعاملة', startSt(), { type: 'pick', list: 'status', free: false })}${
       field('date', 'التاريخ', today(), { type: 'date' })
     }${nextFields(pre)}${
       HO.length
@@ -19328,15 +19500,17 @@ function newCase(pid, files, pre = {}, after) {
     foot: html`<span class="grow"></span><button class="btn g" data-act="shut">إلغاء</button><button class="btn p" data-save>${ic('check')}حفظ المعاملة</button>`,
     dirty: () => { const v = values(d); return !!(v.types.length || v.text || v.note || F.length) }
   });
-  const twin = () => {
-    const T = new Set(values(d).types || []),
-      c = casesOf(p.id).filter(isOpen).find(x => (x.types || []).some(y => T.has(y)));
-    $('[data-same]', d).innerHTML = c
-      ? html`<div class="note w1" style="grid-column:1/-1;align-items:center">${ic('info')}<div class="grow">في ملفه معاملة مفتوحة من النوع نفسه: <b><bdi dir="ltr">${refX(c)}</bdi></b>، ${c.status || 'بلا وضع'}، آخر تحديث ${until(lastTouch(c))}.</div><button type="button" class="btn s" data-old="${c.id}">فتحها</button></div>`.s
-      : '';
-    $('[data-hsh]', d).hidden = p.sec || !autoType([...T]);
-    $('[data-rqh]', d).hidden = !!p.gone || !reqAsk([...T], values(d).status)
-  };
+  const rq = reqForm(d),
+    twin = () => {
+      const T = new Set(values(d).types || []),
+        c = casesOf(p.id).filter(isOpen).find(x => (x.types || []).some(y => T.has(y)));
+      $('[data-same]', d).innerHTML = c
+        ? html`<div class="note w1" style="grid-column:1/-1;align-items:center">${ic('info')}<div class="grow">في ملفه معاملة مفتوحة من النوع نفسه: <b><bdi dir="ltr">${refX(c)}</bdi></b>، ${c.status || 'بلا وضع'}، آخر تحديث ${until(lastTouch(c))}.</div><button type="button" class="btn s" data-old="${c.id}">فتحها</button></div>`.s
+        : '';
+      $('[data-hsh]', d).hidden = p.sec || !autoType([...T]);
+      rq.see(values(d), p)
+    };
+  d.addEventListener('input', debounce(() => { if (d.isConnected) rq.see(values(d), p) }, 250));
   d.addEventListener('pick', e => {
     if (e.detail.n === 'types') setErr($('[data-f-n="types"]', d));
     if (['types', 'status'].includes(e.detail.n)) twin()
@@ -19390,6 +19564,7 @@ function newCase(pid, files, pre = {}, after) {
     v.date = v.date || today();
     v.urg = v.urg ? 1 : 0;
     v.home = (HO.find(o => o.t === v.home) || { h: {} }).h.id || '';
+    Object.assign(v, rq.f());
     const auto = !p.sec && autoType(v.types), hush = v.hush || (auto && Team.user) ? 1 : 0;
     delete v.hush;
     const s0 = p.sec || Team.user ? { on: false } : secOf(d),
@@ -19421,9 +19596,14 @@ function newCase(pid, files, pre = {}, after) {
     const shut = d.shut(true);
     if (after) after(t.value);
     go('case/' + t.value);
-    reqNew(t.value, shut, () => toast(`سُجّلت المعاملة بالرقم ${refX(get('case', t.value))}`, {
-      undo: () => { t.undo(); tx(w => ids.forEach(i => w('file', i, { del: 1 }))); go('person/' + pid) }
-    }))
+    reqNew(
+      t.value,
+      shut,
+      () => toast(`سُجّلت المعاملة بالرقم ${refX(get('case', t.value))}`, {
+        undo: () => { t.undo(); tx(w => ids.forEach(i => w('file', i, { del: 1 }))); go('person/' + pid) }
+      }),
+      rq.send()
+    )
   };
 }
 
@@ -19489,8 +19669,7 @@ function endCase(id, s) {
 
 function reopen(id, s) {
   const c = get('case', id),
-    S = conf('status').filter(x => x.c === 'open').map(x => x.n),
-    v = s && statusClass(s) !== 'done' ? s : S[0] || conf('status')[0].n;
+    v = s && statusClass(s) !== 'done' ? s : startSt();
   prompt2(
     'إعادة فتح المعاملة',
     '',
@@ -19518,7 +19697,7 @@ Act.status = (t, e) => {
   e.stopPropagation();
   const c = get('case', t.dataset.id);
   if (Team.fixed('case', c, 'status')) return Team.no();
-  chooser(t, { list: options('status'), value: c.status, st: statusClass, done: s => setStatus(c.id, s) })
+  chooser(t, { list: stPick(c.status), value: c.status, st: statusClass, done: s => setStatus(c.id, s) })
 };
 
 Act.finish = t => endCase(t.dataset.id); Act.reopen = t => reopen(t.dataset.id);
@@ -19803,17 +19982,6 @@ const caseLine = c => {
   return L.sort((a, b) => b[0] - a[0]);
 };
 
-const startHint = (c, N) => {
-  const S = options('status'),
-    to = S.includes('لا يزال تحت المتابعة') ? 'لا يزال تحت المتابعة' : S.find(x => statusClass(x) === 'open');
-  return !to || statusClass(c.status) !== 'new' || !c.status || !(N.length || letsOf(c).length) || !canAdd() ||
-    Team.fixed('case', c, 'status')
-    ? ''
-    : html`<div class="note i1" data-k="sth" style="margin-bottom:16px;align-items:center">${ic('info')}<div class="grow">بدأت متابعة هذه المعاملة، ووضعها ما زال «${c.status}».</div><button class="btn s p" data-act="statusTo" data-id="${c.id}" data-v="${to}">${to}</button></div>`
-};
-
-Act.statusTo = t => setStatus(t.dataset.id, t.dataset.v);
-
 Pages.case = id => {
   const c = get('case', id);
   if (!c)
@@ -19871,10 +20039,10 @@ Pages.case = id => {
     back: true,
     scene: true,
     acts: bts,
-    html: withRo('case', c, () => html`<section class="j-hero j-ch ${heavy ? 'grave' : NEUTRAL ? 'plain' : ''}" data-k="cp0">${heavy ? '' : wayHtml(tripOf(c).at)}<div class="j-hi">${heavy ? px(typePic(c)) : ''}${avatar(p, 'm')}<div><h1><button data-act="casePerson" data-id="${p.id || c.person}" title="فتح ملف المواطن">${p.name || 'بدون اسم'}</button></h1><p>${(c.types || []).join('، ') || 'بلا نوع'}${
+    html: withRo('case', c, () => html`<section class="j-hero j-ch ${heavy ? 'grave' : NEUTRAL ? 'plain' : ''}" data-k="cp0">${heavy ? '' : wayHtml(...stSpot(c))}<div class="j-hi">${heavy ? px(typePic(c)) : ''}${avatar(p, 'm')}<div><h1><button data-act="casePerson" data-id="${p.id || c.person}" title="فتح ملف المواطن">${p.name || 'بدون اسم'}</button></h1><p>${tyOf(c) || 'بلا نوع'}${
       ref ? html` · <bdi dir="ltr">${ref}</bdi>` : ''
     }${c.urg && !done ? html` <span class="st bad"><span>عاجل</span></span>` : ''}${secTag('case', c)}</p></div></div></section>
-  <div class="j-w">${pinsHtml(c)}${
+  <div class="j-w">${stBar(c)}${
       dead
         ? html`<div class="note w1" data-k="dead" style="margin-bottom:16px;align-items:center">${ic('warn')}<div class="grow"><b>ملف صاحب هذه المعاملة محذوف.</b> ${
             Team.user
@@ -19886,7 +20054,7 @@ Pages.case = id => {
               : html`<button class="btn s p" data-act="restore" data-e="person" data-id="${dead.id}">استعادة الملف</button>`
           }</div>`
         : ''
-    }${startHint(c, N2)}<div class="j-pa">${bts}</div>${ordersFor(c)}${reqCard(c)}
+    }<div class="j-pa">${bts}</div>${ordersFor(c)}${reqCard(c)}
   <div class="j-cas"><div class="col"><section class="card j-log" data-k="tl"><div class="hd"><h2>سجل المتابعة</h2>${
       n1
         ? html`<span class="mut sm cut" data-k="ln">آخر متابعة ${until(n1.d)}، ${dmy(n1.d)}${same ? '' : html`: ${lt(n1.t)}`}</span>`
@@ -19917,12 +20085,18 @@ Pages.case = id => {
     }</section>
   <section class="card pad" data-k="dt" data-rec="case:${c.id}"><h2 class="h2" style="margin-bottom:12px">الطلب</h2><div class="fg">${
       field('text', 'ماذا يحتاج المواطن؟', c.text, { type: 'area', full: true, rows: 3 })
-    }${field('types', 'نوع الطلب', c.types, { type: 'tags', list: 'types', full: true })}</div></section>${formView(c)}
+    }${field('types', 'نوع الطلب', c.types, { type: 'tags', list: 'types', full: true })}${
+      (c.types || []).some(isResi) && !reqFor(c) && !grave(c)
+        ? html`${field('rqk', 'طلب الإقامة', c.rqk, { type: 'pick', list: 'rqk', free: false })}${
+            field('rqw', 'سبب الإقامة', c.rqw, { type: 'pick', list: 'rqw', free: false })
+          }`
+        : ''
+    }</div></section>${formView(c)}
   <section class="card pad" data-k="org" data-rec="case:${c.id}"><h2 class="h2" style="margin-bottom:12px">الجهة التي عندها المعاملة</h2>${
       c.orgTel ? html`<div style="margin-bottom:10px">${tel(c.orgTel)}</div>` : ''
     }<div class="fg">${orgFields(c)}</div></section></div>
   <div class="col"><div class="j-in"><section class="card j-det" data-k="in"><div class="hd"><h2 class="grow">التفاصيل</h2><button class="lk" data-act="caseFields">تعديل</button></div><dl>${
-      row('نوع الطلب', (c.types || []).join('، ') || html`<span class="dim">غير مسجل</span>`)
+      row('نوع الطلب', tyOf(c) || html`<span class="dim">غير مسجل</span>`)
     }${row('رقم المعاملة', cp(ref, 'رقم المعاملة'))}${
       row(
         'العقار',
@@ -19972,7 +20146,7 @@ Pages.case = id => {
           }</div>`
     }${needsCard(c)}${
       wa
-        ? html`<button class="btn ${heavy ? '' : 'wa'} wide" data-act="caseMsg" data-id="${c.id}">${ic('wa')}${
+        ? html`<button class="btn ${heavy || (reqFor(c) && !reqGone(c)) ? '' : 'wa'} wide" data-act="caseMsg" data-id="${c.id}">${ic('wa')}${
             !done && c.nextDate && !late && theirs(c) ? 'تذكير بالموعد' : 'رسالة واتساب'
           }</button>`
         : ''
@@ -20099,7 +20273,7 @@ const msgFill = (t, c) => {
 Act.caseMsg = (t, e, want) => {
   const c = get('case', t.dataset.id),
     p = personOf(c.person) || {},
-    k = statusClass(c.status),
+    k = isOpen(c) && !c._i && !notesOf(c.id).length ? 'new' : statusClass(c.status),
     miss = needMiss(c),
     past = !!c.nextDate && left(c.nextDate) < 0,
     own = !theirs(c),
@@ -20115,16 +20289,17 @@ Act.caseMsg = (t, e, want) => {
         ? `الموعد المسجل مضى: ${dmy(c.nextDate)}.`
         : own ? `الخطوة المسجلة «${c.next || 'موعد'}» تبدو من عمل القسم، لا موعداً يحضره المواطن.` : '',
     M = conf('msgs').filter(m => m.c !== 'next' || c.nextDate),
-    texts = [
-      ...M.slice().sort((a, b) => rank(a) - rank(b)).map(m => ({ n: m.n, t: msgFill(m.t, c), w: why(m) })),
-      { n: 'رسالة فارغة', t: '' }
-    ];
+    rq = reqFor(c) && p.id && { n: 'متطلبات الإقامة', ...reqPart(p, c) },
+    texts = M.slice().sort((a, b) => rank(a) - rank(b)).map(m => ({ n: m.n, t: msgFill(m.t, c), w: why(m) }));
+  if (rq) texts.splice(reqGone(c) ? texts.length : want === 'need' || (c.nextDate && !past && !own) ? 1 : 0, 0, rq);
+  texts.push({ n: 'رسالة فارغة', t: '' });
   Team.did('wa', c.id);
   Wa.compose({
     list: phones(c.phone).length ? phones(c.phone) : personPhones(p),
     title: 'رسالة إلى ' + first(p.name),
     sub: refOf(c),
     texts,
+    wide: rq ? 700 : 560,
     save: 'سُجّلت الرسالة في المتابعة',
     then: canAdd()
       ? m => tx(w => w('note', uid('n'), {
@@ -20954,7 +21129,7 @@ Pages.person = id => {
         ? tripCard(
             O[0],
             html`${reqLine(id)}${
-              O.slice(1, 4).map(c => html`<button class="li" data-k="o${c.id}" data-act="case" data-id="${c.id}">${px(typePic(c), 'j-li')}<span class="grow"><span class="b">معاملة ${(c.types || []).join('، ') || 'مفتوحة'}${c.urg ? urgTag : ''}${secTag('case', c)}</span><span class="mut sm cut">${lastStep(c)}${
+              O.slice(1, 4).map(c => html`<button class="li" data-k="o${c.id}" data-act="case" data-id="${c.id}">${px(typePic(c), 'j-li')}<span class="grow"><span class="b">معاملة ${tyOf(c) || 'مفتوحة'}${c.urg ? urgTag : ''}${secTag('case', c)}</span><span class="mut sm cut">${lastStep(c)}${
                 c.resp && crew().length > 1 ? `، المسؤول: ${whoName(c.resp)}` : ''
               }</span></span>${stChip(c.status)}</button>`)
             }${
@@ -21572,7 +21747,7 @@ const handOf = c => hands().find(x => left(x.date) >= -1 && (x.cases || []).incl
 const handTable = L => html`<table><thead><tr><th>المواطن</th><th>المعاملة</th><th>الخطوة التالية</th><th>المسؤول</th><th>سُلّمت إلى</th></tr></thead><tbody>${
   L.map(c => {
     const h = handOf(c);
-    return html`<tr data-k="${c.id}" data-act="case" data-id="${c.id}" tabindex="0"><td><b>${nameOf(c.person)}</b> ${c.urg ? urgTag : ''}<div class="dim xs"><bdi dir="ltr">${refOf(c)}</bdi></div></td><td>${(c.types || []).join('، ')}<div class="mut xs">${c.status || 'بلا وضع'}</div></td><td>${stepTx(c)}</td><td data-l="المسؤول">${
+    return html`<tr data-k="${c.id}" data-act="case" data-id="${c.id}" tabindex="0"><td><b>${nameOf(c.person)}</b> ${c.urg ? urgTag : ''}<div class="dim xs"><bdi dir="ltr">${refOf(c)}</bdi></div></td><td>${tyOf(c)}<div class="mut xs">${c.status || 'بلا وضع'}</div></td><td>${stepTx(c)}</td><td data-l="المسؤول">${
       whoName(c.resp) || html`<span class="dim">بلا مسؤول</span>`
     }</td><td data-l="سُلّمت إلى">${
       h
@@ -22003,7 +22178,7 @@ const casePick = (title, sub, done, fresh, own) => {
       L = (w.length ? sift(i.value, O, c => H.get(c.id)) : O).slice(0, 8);
     r.innerHTML = html`<div class="gp">${L.length ? 'المعاملات المفتوحة' : 'لا توجد معاملة مفتوحة بهذا الاسم'}</div>${
       L.map((c, n) => html`<button class="ri ${n ? '' : 'on'}" data-c="${c.id}">${avatar(personOf(c.person))}<span class="grow" style="min-width:0"><span class="b cut" style="display:block">${mark(nameOf(c.person), w)}</span><span class="mut xs cut" style="display:block">${
-        [refX(c), (c.types || []).join('، ')].filter(Boolean).join('، ')
+        [refX(c), tyOf(c)].filter(Boolean).join('، ')
       }${c.nextDate ? `، عليها: ${c.next || 'موعد'} ${dmy(c.nextDate)}` : ''}</span></span></button>`)
     }<button class="ri" data-fresh>${px('cases', 'j-li')}<span class="b">معاملة جديدة لهذا الموعد</span></button>${
       own
@@ -22261,10 +22436,11 @@ Pages.home = () => {
         ts,
         ta
       ];
-  L.push(...askRows(), ...clashTodo(), ...codeTodo(), ...(warnOn('calls') ? callsTodo() : []));
+  L.push(...askRows(), ...clashTodo(), ...codeTodo(), ...(warnOn('calls') ? callsTodo() : []), ...startRow());
   if (rated && warnOn('rate'))
     for (const d of due)
       L.push(html`<div class="li" data-k="r${d.book}">${px('ratings', 'j-li')}<div class="grow"><div class="b">تقييمات ${bookName(d.book)}</div><div class="mut sm">${count(d.n, 'رسالة')} لم تُرسل بعد</div></div><button class="btn s" data-go="ratings/${d.book}">إرسال</button></div>`);
+  L.push(...reqRows());
   for (const a of A.slice(0, 5)) {
     const X = ALK[a.k](a);
     L.push(html`<div class="li" data-k="a${a.k}${a.x.id}">${px(alPic(a), 'j-li')}<div class="grow"><span class="b">${a.k === 'stay' ? 'الإقامة' : X[0]} ${X[1]} ${until(a.end)}</span><button class="mut sm" data-go="person/${a.p.id}">${a.p.name}</button></div><span class="st ${a.n <= 30 ? 'bad' : 'warn'}" data-tip="${dmy(a.end)}"><span>${shortDay(a.end)}</span></span><button class="j-wa" data-act="remind" data-kind="${a.k}" data-id="${a.x.id}" aria-label="تذكير ${a.p.name}" title="تذكير عبر واتساب">${ic('wa')}</button></div>`)
@@ -22272,7 +22448,7 @@ Pages.home = () => {
   if (!Team.user && !team && warnOn('stale'))
     for (const c of st.slice(0, 4))
       L.push(html`<div class="li" data-k="c${c.id}">${avatar(personOf(c.person))}<div class="grow" style="min-width:0"><button class="b cut" data-act="case" data-id="${c.id}">${nameOf(c.person)}</button><div class="mut sm cut">بلا تحديث ${until(lastTouch(c)).replace('قبل', 'منذ')}${
-        c.types && c.types.length ? '، ' + c.types.join('، ') : ''
+        tyOf(c) && '، ' + tyOf(c)
       }</div></div><button class="btn s" data-act="case" data-id="${c.id}">متابعة</button></div>`);
   if (pt.length && warnOn('ppass'))
     L.push(html`<div class="li" data-k="pt">${px('passport', 'j-li')}<div class="grow"><div class="b">مراجعة الجوازات</div><div class="mut sm">${count(pt.length, 'صورة')} بانتظار تأكيدك</div></div><button class="btn s" data-act="passTodo">مراجعة</button></div>`);
@@ -22341,7 +22517,7 @@ Pages.home = () => {
   return {
     title: '',
     scene: true,
-    html: html`<section class="hero j-hero ${NEUTRAL ? 'plain' : ''}">${wayHtml(2)}<div class="j-hi"><h1>${hello()}${Me.name ? '، ' + first(Me.name) : ''}</h1><p>${longDate(now())} · ${hijri(now())}</p></div></section>
+    html: html`<section class="hero j-hero ${NEUTRAL ? 'plain' : ''}">${wayHtml(2, 4)}<div class="j-hi"><h1>${hello()}${Me.name ? '، ' + first(Me.name) : ''}</h1><p>${longDate(now())} · ${hijri(now())}</p></div></section>
   <div class="j-w"><button class="find j-fd" data-act="palette">${ic('search')}<span class="grow">ابحث باسم أو رقم أو هاتف…</span></button>${secGrid()}<section class="j-acts n${X.length}">${X}</section>${
       O.length || H.length
         ? html`<section class="card forme" data-k="forme">${H.map(handRow)}${O.slice(0, 6).map(x => ordRow(x))}${
@@ -22629,6 +22805,10 @@ const listsView = () => html`<p class="mut" style="margin-bottom:14px">غيّر 
   Object.entries(LISTS).map(([k, [t]]) => {
     const T = usage(k), L = listNames(k);
     return html`<details class="card" data-k="l${k}" ${k === 'status' ? raw('open') : ''}><summary class="hd" style="cursor:pointer"><h2 class="grow">${t}</h2><span class="mut sm">${num(L.length)}</span></summary><div style="padding:0 16px 14px">${
+      k === 'status' && L.some(x => x.c === 'new')
+        ? html`<p class="mut sm" style="padding:4px 0 10px">متابعة المعاملة تبدأ من لحظة تسجيلها، فالوضع الذي نوعه «${KINDS.new}» لا يُعرض للاختيار.</p>`
+        : ''
+    }${
       L.map((x, i) => html`<div class="le" data-k="${k}${x.n}">${
         k === 'status'
           ? html`<button class="st ${x.c}" data-act="stKind" data-i="${i}"><span>${KINDS[x.c]}</span></button>`
@@ -23693,7 +23873,7 @@ const guideList = () => [
       canAdd()
         ? 'اكتب ما جرى في «سجل المتابعة» كل مرة، ولكل سطر تاريخ وكاتب.'
         : 'اقرأ ما جرى في «سجل المتابعة»، ولكل سطر تاريخ وكاتب.',
-      'الوضع والمسؤول والخطوة القادمة في أعلى الصفحة.',
+      'كل الأوضاع ظاهرة في أعلى صفحة المعاملة: اضغط على الوضع الذي وصلت إليه فتنتقل إليه.',
       'المعاملة المنجزة يمكن إعادة فتحها، ويبقى تاريخ إغلاقها الأول.'
     ]
   ],
@@ -23792,9 +23972,9 @@ const guideList = () => [
   [
     'رسالة متطلبات الإقامة',
     [
-      'إذا اخترت لمعاملة جديدة النوع «إقامة» فُتحت الرسالة وحدها بعد الحفظ، وتبقى في صفحة المعاملة حتى تُرسل.',
-      'وتجدها دائماً في ملف المواطن، تحت «الوثائق»: اختر نوع الطلب وسبب الإقامة، فتُكتب الأوراق المطلوبة باسمه.',
-      'انسخها أو افتحها في واتساب، ويُسجَّل ذلك في ملفه.',
+      'إذا اخترت لمعاملة جديدة النوع «إقامة» ظهر تحته: «تقديم لأول مرة» أو «تجديد»، وسبب الإقامة، وعن اليسار «إرسال رسالة واتساب».',
+      'تُفتح الرسالة جاهزة بعد الحفظ. وإن أجّلتها بقي مكتوباً في صفحة المعاملة أنها لم تُرسل بعد، ومنها ترسلها.',
+      'وتجد معاملات «لأول مرة» أو «تجديد» وحدها من البحث، ومن «نوع الطلب» فوق قائمة المعاملات.',
       ...(Team.user ? [] : ['إذا تغيّرت المتطلبات فعدّل النص من الإعدادات، «الرسائل».'])
     ]
   ],
@@ -23962,7 +24142,7 @@ const nowOf = (id, k = 2) => {
     H = O.length ? O : C.slice(0, 1);
   if (!H.length) return html`<span class="nowc no">لا معاملات له</span>`;
   return html`${
-    H.slice(0, k).map(c => html`<span class="nowc" data-oc="${c.id}"><span class="row wrap" style="gap:4px 7px"><span class="st ${statusClass(c.status)}"><span>${c.status || 'بلا وضع'}</span></span>${c.urg && !isDone(c) ? urgTag : ''}<b>${(c.types || []).join('، ') || 'معاملة'}</b>${
+    H.slice(0, k).map(c => html`<span class="nowc" data-oc="${c.id}"><span class="row wrap" style="gap:4px 7px"><span class="st ${statusClass(c.status)}"><span>${c.status || 'بلا وضع'}</span></span>${c.urg && !isDone(c) ? urgTag : ''}<b>${tyOf(c) || 'معاملة'}</b>${
       c.resp && crew().length > 1 ? html`<span class="mut">المسؤول: ${whoName(c.resp)}</span>` : ''
     }</span><span class="c2 mut">${isDone(c) && c.doneAt ? `أُغلقت في ${dmy(c.doneAt)}. ` : ''}${lastNoteTx(c)}</span>${
       !isDone(c) && needMiss(c).length
@@ -24165,7 +24345,7 @@ const putCall = (w, x, p, cs) => {
 };
 
 const goalRows = (p, v) => html`<div class="b sm" style="margin:14px 0 8px">أين تُسجَّل؟</div><div class="row wrap" style="gap:7px">${
-  casesOf(p.id).filter(isOpen).slice(0, 5).map(c => html`<button type="button" class="chip pk ${v === c.id ? 'on' : ''}" data-cs="${c.id}">${ic('check')}متابعة في: ${(c.types || []).join('، ') || refX(c)}</button>`)
+  casesOf(p.id).filter(isOpen).slice(0, 5).map(c => html`<button type="button" class="chip pk ${v === c.id ? 'on' : ''}" data-cs="${c.id}">${ic('check')}متابعة في: ${tyOf(c) || refX(c)}</button>`)
 }<button type="button" class="chip pk ${v ? '' : 'on'}" data-cs="">${ic('check')}في ملفه فقط</button></div>`;
 
 function callForm(pid) {
@@ -24636,7 +24816,7 @@ Pages.reports = () => {
     cl = [
       ['أُنجزت', D.length, 'done', 'تم المطلوب فيها', 'done'],
       ['أوقفها المواطن', S.length, 'new', 'أُغلقت بطلبه، ولا تُحسب منجزة', 'stop'],
-      ['قيد المتابعة', O.length, 'open', 'لم تبدأ أو ما زالت تحت المتابعة', 'open'],
+      ['قيد المتابعة', O.length, 'open', 'ما زالت تحت المتابعة', 'open'],
       ['متوقفة', H.length, 'hold', 'لعدم الرد أو لأسباب أخرى', 'hold']
     ].filter(x => x[1]);
   const fl = (k, t) => html`<button class="fl ${R[k] ? 'on' : ''}" data-act="repFilter" data-n="${k}"><span class="cut">${R[k] ? PSEUDO[R[k]] || R[k] : t}</span>${ic(R[k] ? 'x' : 'down')}</button>`,
@@ -26384,7 +26564,7 @@ Pages.sale = id => {
     back: true,
     scene: true,
     acts,
-    html: html`<section class="j-hero j-ch ${NEUTRAL ? 'plain' : ''}" data-k="sl0">${wayHtml(saleAt(s))}<div class="j-hi">${avatar(p, 'm')}<div><h1><button data-act="casePerson" data-id="${p.id}" title="فتح ملف المواطن">${p.name || 'بدون اسم'}</button></h1><p>${h.kind || 'عقار'}${
+    html: html`<section class="j-hero j-ch ${NEUTRAL ? 'plain' : ''}" data-k="sl0">${wayHtml(saleAt(s), 4)}<div class="j-hi">${avatar(p, 'm')}<div><h1><button data-act="casePerson" data-id="${p.id}" title="فتح ملف المواطن">${p.name || 'بدون اسم'}</button></h1><p>${h.kind || 'عقار'}${
       homePl(h) ? html` · <bdi dir="ltr">${[h.district, h.province].filter(Boolean).join(', ') || homePl(h)}</bdi>` : ''
     } ${saleTag(s)}${secTag('person', p)}</p></div></div></section>
   <div class="j-w">${salePins(s)}${
@@ -27294,14 +27474,25 @@ const reqText = (p, kind, why, R = reqOf()) => bySex(R.t, p).replace(/\{الاس
 ).replace(/\{الأوراق\}/g, () => reqPapers(R, kind, why).map((s, i) => `${i + 1}. ${s}`).join('\n'));
 
 const reqsOf = id => subsOf('person', id, 'req').slice().reverse(),
-  reqWas = x => `${x.how === 'wa' ? 'أُرسلت' : 'نُسخت'} في ${dmy(x.date)}، ${REQ.kind[x.kind] || ''}`,
-  reqName = x => [REQ.kind[x.kind], REQ.why[x.why]].filter(Boolean).join('، ');
+  reqHow = x => `${x.how === 'wa' ? 'أُرسلت' : 'نُسخت'} في ${dmy(x.date)}`,
+  reqWas = x => `${reqHow(x)}، ${REQ.kind[x.kind] || ''}`,
+  reqName = x => [REQ.kind[x.kind], REQ.why[x.why]].filter(Boolean).join('، '),
+  reqCode = (k, label) => Object.keys(REQ[k]).find(i => REQ[k][i] === label) || '';
 
-const reqMark = (id, kind, why, how, c) => {
+Object.assign(PICKS, { rqk: Object.values(REQ.kind), rqw: Object.values(REQ.why) });
+
+const reqMark = (id, kind, why, how, c0) => {
   if (Team.can === 'read') return;
-  const x = reqsOf(id).find(x => x.date === today() && x.kind === kind && x.why === why);
-  if (x && (x.how === how || how === 'copy')) return;
+  const c = c0 && get('case', c0.id),
+    x = reqsOf(id).find(x =>
+      x.date === today() && x.kind === kind && x.why === why && (!c || !x.case || x.case === c.id)),
+    again = x && (x.how === how || how === 'copy'),
+    f = Object.fromEntries([['rqk', REQ.kind[kind]], ['rqw', REQ.why[why]]].filter(([n, v]) =>
+      c && c[n] !== v && !Team.fixed('case', c, n)));
+  if (again && !Object.keys(f).length) return;
   tx(w => {
+    if (Object.keys(f).length) w('case', c.id, f);
+    if (again) return;
     w('sub', uid('s'), { k: 'req', person: id, ...(c && { case: c.id }), kind, why, how, date: today(), by: Me.name });
     if (c && how === 'wa')
       w('note', uid('n'), {
@@ -27315,22 +27506,83 @@ const reqMark = (id, kind, why, how, c) => {
 };
 
 const REQ1 = +new Date(2026, 11, 31) * 1e3,
-  reqAsk = (types, status) => (types || []).some(t => /[إا]قام/.test(t)) && !grave({ types }) && isOpen({ status }),
+  reqAsk = (types, status) => (types || []).some(isResi) && !grave({ types }) && isOpen({ status }),
   reqFor = c => !!c && canAdd() && reqAsk(c.types, c.status) && !(personOf(c.person) || { gone: 1 }).gone,
-  reqGone = c => reqsOf(ownerOf(c)).find(x => !c.date || x.date >= c.date),
+  reqGone = c => {
+    const L = reqsOf(ownerOf(c));
+    return L.find(x => x.case === c.id) || L.find(x => !x.case && (!c.date || x.date >= c.date))
+  },
   reqDue = c => reqFor(c) && !c._i && c._c >= REQ1 && !reqGone(c),
-  reqCase = id => casesOf(id).find(reqFor);
+  reqCase = id => { const L = casesOf(id).filter(reqFor); return L.find(reqDue) || L[0] },
+  reqTodo = () =>
+    cached('rqtodo', () => openCases().filter(c =>
+      reqDue(c) && (crew().length < 2 || c.resp === Team.me() || (!Team.user && !c.resp))));
+
+const reqSigns = (pid, v = {}, o = {}) => {
+  const s = (pid && stayOf(pid)) || o.stay,
+    w = fold([v.text, v.note].filter(Boolean).join(' ')),
+    k = fold((s || {}).kind || '');
+  return {
+    kind: reqCode('kind', v.rqk) ||
+      (/تجديد|يجدد|تمديد/.test(w) ? 'renew' : /اول مره/.test(w) ? 'first' : s ? 'renew' : ''),
+    why: reqCode('why', v.rqw) ||
+      (
+        /سياح/.test(w)
+          ? 'tour'
+          : /تملك|مالك|طابو/.test(w) || /تملك|مالك|عقار/.test(k)
+          ? 'own'
+          : /سياح/.test(k) ? 'tour' : (pid && ownHomes(pid).length) || o.home ? 'own' : ''
+      )
+  }
+};
+
+const reqPick = (k, t, v, c) => html`<div class="f" data-rk="${k}"><label>${t}</label><div class="seg" role="radiogroup" aria-label="${t}">${
+  Object.entries(REQ[k]).map(([i, n]) => html`<button type="button" role="radio" aria-checked="${String(i === v)}" class="${i === v ? 'on' : ''}" ${
+    c
+      ? raw(`data-act="reqSet" data-id="${esc(c.id)}" data-n="${k === 'kind' ? 'rqk' : 'rqw'}" data-v="${i}"`)
+      : raw(`data-rv="${i}"`)
+  }>${n}</button>`)
+}</div></div>`;
+
+const reqOn = (g, v) => {
+  for (const b of $$('[data-rv]', g)) {
+    b.classList.toggle('on', b.dataset.rv === v);
+    b.setAttribute('aria-checked', b.dataset.rv === v)
+  }
+};
+
+const reqWire = (d, S, f) => d.addEventListener('click', async e => {
+  const b = e.target.closest('[data-rv]'), g = b && b.closest('[data-rk]');
+  if (!b || b.classList.contains('on') || await f(g.dataset.rk, b.dataset.rv) === false) return;
+  reqOn(g, b.dataset.rv)
+});
 
 const reqCard = c => {
-  const x = reqFor(c) && reqGone(c);
-  if (!x && !reqDue(c)) return '';
-  return html`<section class="card j-rc ${x ? 'on' : ''}" data-k="rqc">${px('chat')}<div class="grow"><b>رسالة متطلبات الإقامة</b><span class="mut sm">${
-    x
-      ? `${x.how === 'wa' ? 'أُرسلت' : 'نُسخت'} في ${dmy(x.date)}، ${reqName(x)}`
-      : 'لم تُرسل بعد. الأوراق المطلوبة مكتوبة باسم المواطن، وتختار فيها نوع الطلب وسبب الإقامة.'
-  }</span></div><button class="btn ${x ? 's' : 'wa'}" data-act="reqMsg" data-id="${ownerOf(c)}" data-c="${c.id}">${ic('wa')}${
-    x ? 'إرسال مرة أخرى' : 'إرسال الأوراق المطلوبة'
+  if (!reqFor(c)) return '';
+  const x = reqGone(c),
+    S = { kind: reqCode('kind', c.rqk), why: reqCode('why', c.rqw) },
+    other = x && ((S.kind && S.kind !== x.kind) || (S.why && S.why !== x.why)),
+    ok = x && !other,
+    [k, i, t] = ok
+      ? ['ok', 'check', 'الرسالة ' + reqHow(x)]
+      : other
+      ? ['due', 'clock', `${reqHow(x)} لطلب آخر: ${reqName(x)}`]
+      : reqDue(c) ? ['due', 'clock', 'الرسالة لم تُرسل بعد'] : ['', 'info', 'لا رسالة مسجّلة في المعاملة'];
+  return html`<section class="card j-rc" data-k="rqc">${px('card')}<div class="j-rt"><b>طلب الإقامة</b><span class="${k}">${ic(i)}${t}</span></div><div class="j-rk">${
+    reqPick('kind', 'نوع الطلب', S.kind, c)
+  }${reqPick('why', 'سبب الإقامة', S.why, c)}</div><button class="btn ${ok ? '' : 'wa'}" data-act="reqMsg" data-id="${ownerOf(c)}" data-c="${c.id}">${ic('wa')}${
+    ok ? 'إرسال مرة أخرى' : 'إرسال رسالة الأوراق المطلوبة'
   }</button></section>`
+};
+
+Act.reqSet = t => {
+  const c = get('case', t.dataset.id),
+    n = t.dataset.n,
+    v = REQ[n === 'rqk' ? 'kind' : 'why'][t.dataset.v];
+  if (!c || c[n] === v) return;
+  if (Team.fixed('case', c, n)) return Team.no({ e: 'case', i: c.id, f: { [n]: v } });
+  const x = tx(w => w('case', c.id, { [n]: v }));
+  if (x.n) toast(`${fieldName(n)}: ${v}`, { undo: x.undo, ms: 4000 })
 };
 
 const reqLine = id => {
@@ -27340,16 +27592,68 @@ const reqLine = id => {
     : html`<button class="li j-rl" data-k="rql" data-act="reqMsg" data-id="${id}" data-c="${c.id}">${px('chat', 'j-li')}<span class="grow"><span class="b">رسالة متطلبات الإقامة</span><span class="mut sm">لم تُرسل بعد إلى المواطن</span></span><span class="btn wa s">${ic('wa')}إرسال</span></button>`
 };
 
-const reqNew = (id, shut, told) => {
+const reqRows = () => {
+  const L = warnOn('req') ? reqTodo() : [];
+  return [
+    ...L.slice(0, 3).map(c => html`<div class="li" data-k="q${c.id}">${px('chat', 'j-li')}<div class="grow"><span class="b">رسالة أوراق الإقامة لم تُرسل بعد</span><button class="mut sm" data-act="case" data-id="${c.id}">${nameOf(c.person)}</button></div><button class="btn s wa" data-act="reqMsg" data-id="${ownerOf(c)}" data-c="${c.id}">${ic('wa')}إرسال</button></div>`),
+    ...(
+      L.length > 3
+        ? [
+            html`<button class="li mut sm" data-k="qx" data-go="cases/~req" style="min-height:44px">وغيرها ${count(L.length - 3, 'رسالة')}</button>`
+          ]
+        : []
+    )
+  ]
+};
+
+const reqNew = (id, shut, told, send = true) => {
   const c = get('case', id);
-  if (!reqDue(c)) return void told();
+  if (!send || !reqDue(c)) return void told();
   shut.then(() => {
     const d = reqMsg(ownerOf(c), id, true);
     if (d) d.addEventListener('close', () => { if (Keys.mk && get('case', id) && !reqGone(c)) told() }); else told()
   })
 };
 
-const reqHint = html`<div class="note i1" data-rqh hidden style="grid-column:1/-1">${ic('list')}<div>بعد الحفظ تُفتح رسالة متطلبات الإقامة جاهزة باسم المواطن، وتختار فيها نوع الطلب وسبب الإقامة.</div></div>`;
+const reqBox = () => html`<div class="j-rb" data-rqh hidden><div class="j-rk">${reqPick('kind', 'طلب الإقامة', '')}${
+  reqPick('why', 'سبب الإقامة', '')
+}</div><label class="j-rm on">${px('chat')}<span class="grow"><b>إرسال رسالة واتساب</b><small data-rqt></small></span><span class="sw"><input type="checkbox" data-rqs checked aria-label="إرسال رسالة الأوراق المطلوبة بعد الحفظ"></span></label></div>`;
+
+const reqForm = d => {
+  const B = $('[data-rqh]', d),
+    M = $('.j-rm', B),
+    box = $('[data-rqs]', B),
+    S = { kind: '', why: '' },
+    hand = {},
+    say = () => {
+      M.classList.toggle('on', box.checked);
+      $('[data-rqt]', B).textContent = box.checked
+        ? 'الأوراق المطلوبة باسم المواطن. تُفتح جاهزة بعد الحفظ.'
+        : 'لن تُفتح الآن. تبقى في صفحة المعاملة: «لم تُرسل بعد».'
+    };
+  B.addEventListener('click', e => {
+    const b = e.target.closest('[data-rv]'), g = b && b.closest('[data-rk]');
+    if (!b) return;
+    const k = g.dataset.rk;
+    S[k] = S[k] === b.dataset.rv ? '' : b.dataset.rv;
+    hand[k] = 1;
+    reqOn(g, S[k])
+  });
+  box.addEventListener('change', say);
+  say();
+  return {
+    see(v, p, o) {
+      B.hidden = !(v.types || []).some(isResi) || grave(v);
+      if (B.hidden) return;
+      M.hidden = !reqAsk(v.types, v.status) || !!(p && p.gone);
+      const x = reqSigns(p && p.id, v, o);
+      for (const k in S) if (!hand[k]) reqOn($(`[data-rk="${k}"]`, B), S[k] = x[k])
+    },
+    f: () =>
+      B.hidden ? {} : { ...(S.kind && { rqk: REQ.kind[S.kind] }), ...(S.why && { rqw: REQ.why[S.why] }) },
+    send: () => box.checked
+  }
+};
 
 const reqRow = p => {
   const x = reqsOf(p.id)[0];
@@ -27360,62 +27664,49 @@ const reqRow = p => {
       }</span></span>${ic('next')}</button>`
 };
 
-const reqPick = (k, t, v) => html`<div class="f" data-rk="${k}"><label>${t}</label><div class="seg" role="radiogroup" aria-label="${t}">${
-  Object.entries(REQ[k]).map(([i, n]) => html`<button type="button" role="radio" aria-checked="${String(i === v)}" class="${i === v ? 'on' : ''}" data-rv="${i}">${n}</button>`)
-}</div></div>`;
-
-const reqWire = (d, S, f) => d.addEventListener('click', async e => {
-  const b = e.target.closest('[data-rv]'), g = b && b.closest('[data-rk]');
-  if (!b || b.classList.contains('on')) return;
-  if (await f(g.dataset.rk, b.dataset.rv) === false) return;
-  for (const x of $$('[data-rv]', g)) { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b) }
-});
-
-function reqMsg(id, cid, fresh) {
-  const p = get('person', id);
-  if (!p) return;
-  const s = stayOf(id),
-    k = (s || {}).kind || '',
-    c = (cid && get('case', cid)) || reqCase(id),
-    w = c ? [c.text, c.note].join(' ') : '',
-    S = {
-      kind: /تجديد|يجدد|تمديد/.test(w) ? 'renew' : /[أا]ول مرة/.test(w) || !s ? 'first' : 'renew',
-      why: /سياح/.test(w)
-        ? 'tour'
-        : /تملك|مالك|طابو/.test(w) || /تملك|مالك|عقار/.test(k) || (!/سياح/.test(k) && ownHomes(id).length)
-        ? 'own'
-        : 'tour'
-    };
-  let made = reqText(p, S.kind, S.why), put, val;
-  Team.did('wa', id);
-  const d = Wa.compose({
-    list: !c || personPhones(p).some(x => x.ok) ? personPhones(p) : phones(c.phone),
-    text: made,
-    title: 'رسالة متطلبات الإقامة',
-    sub: p.name,
-    save: c ? 'سُجّل الإرسال في ملف المواطن وفي المعاملة' : 'سُجّل الإرسال في ملف المواطن',
-    wide: 700,
-    top: html`${
-      fresh
-        ? html`<div class="note i1" data-fresh>${ic('check')}<div>سُجّلت المعاملة بالرقم <bdi dir="ltr">${refX(c)}</bdi>. اختر نوع الطلب وسبب الإقامة، ثم أرسل الأوراق المطلوبة. وإن أجّلتها فستجدها في صفحة المعاملة.</div></div>`
-        : ''
-    }<div class="j-rk">${reqPick('kind', 'نوع الطلب', S.kind)}${reqPick('why', 'سبب الإقامة', S.why)}</div>`,
-    wire: (set, now) => { put = set; val = now },
-    copied: () => reqMark(id, S.kind, S.why, 'copy', c),
-    then: () => reqMark(id, S.kind, S.why, 'wa', c)
-  });
-  if (d && fresh) $('[data-no]', d).textContent = 'لاحقاً';
-  if (d)
-    reqWire(d, S, async (k, v) => {
-      if (val().trim() !== made.trim() &&
+const reqPart = (p, c) => {
+  const g = reqSigns(p.id, c || {}), S = { kind: g.kind || 'first', why: g.why || 'tour' };
+  let made = reqText(p, S.kind, S.why);
+  return {
+    t: made,
+    top: html`<div class="j-rk">${reqPick('kind', 'نوع الطلب', S.kind)}${reqPick('why', 'سبب الإقامة', S.why)}</div>`,
+    wire: (set, now, d) => reqWire(d, S, async (k, v) => {
+      if (now().trim() !== made.trim() &&
           !await ask(
             'هل يُستبدل النص؟',
             'عدّلت الرسالة بيدك. عند تغيير الاختيار يُكتب النص من جديد.',
             { ok: 'كتابته من جديد', no: 'إبقاء ما كتبته' }
           )) return false;
       S[k] = v;
-      put(made = reqText(p, S.kind, S.why))
-    });
+      set(made = reqText(p, S.kind, S.why))
+    }),
+    save: c ? 'سُجّل الإرسال في ملف المواطن وفي المعاملة' : 'سُجّل الإرسال في ملف المواطن',
+    copied: () => reqMark(p.id, S.kind, S.why, 'copy', c),
+    then: () => reqMark(p.id, S.kind, S.why, 'wa', c)
+  }
+};
+
+function reqMsg(id, cid, fresh) {
+  const p = get('person', id);
+  if (!p) return;
+  const c = (cid && get('case', cid)) || reqCase(id), { t, top, ...M } = reqPart(p, c);
+  Team.did('wa', id);
+  const d = Wa.compose({
+    ...M,
+    list: !c || personPhones(p).some(x => x.ok) ? personPhones(p) : phones(c.phone),
+    text: t,
+    title: 'رسالة متطلبات الإقامة',
+    sub: p.name,
+    wide: 700,
+    top: html`${
+      fresh
+        ? html`<div class="note i1" data-fresh>${ic('check')}<div>سُجّلت المعاملة بالرقم <bdi dir="ltr">${refX(c)}</bdi>. ${
+            c.rqk && c.rqw ? 'راجع الرسالة ثم أرسلها.' : 'اختر نوع الطلب وسبب الإقامة، ثم أرسل الأوراق المطلوبة.'
+          } وإن أجّلتها فستجدها في صفحة المعاملة.</div></div>`
+        : ''
+    }${top}`
+  });
+  if (d && fresh) $('[data-no]', d).textContent = 'لاحقاً';
   return d;
 }
 
@@ -29813,14 +30104,21 @@ Act.caseFilter = t => {
   if (u[k]) { u[k] = ''; return render(false) }
   chooser(t, {
     list: k === 'st'
-      ? [PSEUDO['~open'], PSEUDO['~none'], ...options('status')]
+      ? [
+          PSEUDO['~open'],
+          PSEUDO['~none'],
+          ...options('status').filter(n => statusClass(n) !== 'new' || live('case').some(c => c.status === n))
+        ]
       : k === 'lw'
       ? uniq([
           PSEUDO['~law'],
           ...conf('law'),
           ...options('lawyer').filter(x => lawIx(x) === undefined && !/^no$/i.test(x))
         ])
-      : options(k === 'ty' ? 'types' : 'specialist'),
+      : k === 'ty'
+      ? options('types').flatMap((t, i, L) =>
+          i === L.findIndex(isResi) ? [t, ...Object.keys(RQF).map(x => PSEUDO[x])] : [t])
+      : options('specialist'),
     value: '',
     st: k === 'st' ? s => s === PSEUDO['~open'] ? 'open' : s === PSEUDO['~none'] ? 'new' : statusClass(s) : null,
     done: v => { u[k] = Object.keys(PSEUDO).find(x => PSEUDO[x] === v) || v; u.n = 60; render(false) }
@@ -30311,6 +30609,7 @@ const whyCase = (c, w) => {
       ['الهاتف', phones([c.phone, c.orgTel].filter(Boolean).join('، ')).map(y => y.show)],
       ['الأخصائي', [c.specialist]],
       ['نوع الطلب', c.types || []],
+      ['طلب الإقامة', reqSub(c)],
       ['الوضع', [c.status]]
     ])
     for (const v of L)
@@ -30327,7 +30626,7 @@ function near(c, w) {
       const f = foldRaw(t), k = Math.max(0, w.map(x => at1(f, x)).find(i => i >= 0) - 30);
       return (k ? '…' : '') + t.slice(k, k + 110)
     }
-  return [(c.types || []).join('، '), c.text || c.note].filter(Boolean).join('، ')
+  return [tyOf(c), c.text || c.note].filter(Boolean).join('، ')
 }
 
 const typing = () => {
@@ -30443,6 +30742,8 @@ const warnBox = () => {
   <section class="card" data-k="wn2"><div class="hd"><h2 class="grow">ما ينتظر عملاً منك</h2></div>${
     warnRow('day', 'cal', 'المواعيد', 'في صفحة التنبيهات، وبرقم بجانب التقويم في يوم الموعد.')
   }${warnRow('rate', 'ratings', 'رسائل التقييم', 'من أُنجزت معاملته ولم تُرسل إليه رسالة نهاية الشهر.')}${
+    warnRow('req', 'chat', 'رسائل الإقامة', 'معاملة إقامة سُجّلت ولم تُرسل إلى صاحبها رسالة الأوراق المطلوبة بعد.')
+  }${
     warnRow('stale', 'day', 'معاملات بلا تحديث', 'معاملة مفتوحة لم يُكتب فيها شيء منذ أسبوعين.')
   }${Team.may('homes') ? warnRow('offer', 'tag', 'عروض شراء العقارات', 'عرض شراء ينتظر جواب المواطن.') : ''}${
     warnRow('calls', 'phone', 'مكالمات بلا ملف', 'مكالمة سُجّلت ولم تُربط بصاحبها بعد.')

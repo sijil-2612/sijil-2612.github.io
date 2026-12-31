@@ -1,5 +1,5 @@
 /* keeps the page on the device: it opens without internet, and a new version waits until the person accepts it */
-const V = 'sijil-ea1d544371cf',
+const V = 'sijil-e011a6de0170',
   SHELL = ['./', 'app.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'],
   READ = 'sijil-read-1';
 
